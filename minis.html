@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Mini Fragrances | Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Center Text */
+.center-text {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Products Grid */
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 20px;
+}
+.product {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+.product:hover { transform: translateY(-5px); }
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+.product h4 { margin: 10px 0; font-size: 16px; }
+.product p { color: #666; margin-bottom: 10px; }
+.product pre { color: #444; font-size: 14px; text-align: left; }
+.product button {
+  background: #ff6ec7; color: #fff; border: none;
+  padding: 10px 20px; border-radius: 50px;
+  cursor: pointer; font-weight: bold;
+  transition: 0.3s;
+}
+.product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="center-text">Find Your Perfect Mini Fragrance From Our Latest Collection</div>
+
+<div class="products">
+  <!-- Product 1 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='minis1.png') }}" alt="Libre Eau De Parfum">
+    <p>Libre Eau De Parfum</p>
+    <h4>Yves Saint Laurent Libre Eau De Parfum With Lavender Essence, Orange Blossom, Musk & Warm Vanilla (10ml)</h4>
+    <pre>                MRP:₹2500
+          inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='minis2.png') }}" alt="Burberry Pen Spray">
+    <p>Burberry Pen Spray</p>
+    <h4>Burberry Goddess Eau De Parfum Pen Spray For Her (10ml)</h4>
+    <pre>                MRP:₹2200
+              inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='minis3.png') }}" alt="Skinn Perfume">
+    <p>Skinn Perfume</p>
+    <h4>Skinn by Titan Celeste Perfume For Women EDP (20ml)</h4>
+    <pre>                MRP:₹542
+             inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='minis4.png') }}" alt="Plum BodyLovin' Perfume">
+    <p>Plum BodyLovin' Perfume</p>
+    <h4>Plum BodyLovin' Vanilla Vibes Eau De Parfum - Long Lasting Warm Vanilla Perfume (15ml)</h4>
+    <pre>                MRP:₹260
+          inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='minis5.png') }}" alt="Nykaa Love Struck Perfume">
+    <p>Nykaa Love Struck Perfume</p>
+    <h4>Nykaa Love Struck First Date Spicy Mini Travel Size Perfume With Orange Blossom & Musk For Women (16ml)</h4>
+    <pre>                MRP:₹199
+              inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='minis6.png') }}" alt="Renee Cosmetics Eau De Parfum">
+    <p>Renee Cosmetics Eau De Parfum</p>
+    <h4>Renee Cosmetics Eau De Parfum Dark Desire, Luxury Perfume for Women, Premium, Long-Lasting Elegance (15ml)</h4>
+    <pre>                   MRP:₹279
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+</div>
+{% endblock %}

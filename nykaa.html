@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+
+{% block title %}Nykaa Products - Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+  body {
+    font-family: Poppins, sans-serif;
+    background: linear-gradient(135deg,#ffe4ec,#e0f7fa);
+    padding: 20px;
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    margin: 40px 0;
+    color: #333;
+  }
+
+  .hero {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .hero img {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    border-radius: 15px;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+  }
+
+  .product {
+    background: #fff;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  }
+
+  .product img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+
+  .product p {
+    font-weight: bold;
+    margin: 10px 0 5px;
+    font-size: 16px;
+  }
+
+  .product h4 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #555;
+  }
+
+  .product pre {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #444;
+  }
+
+  .product button {
+    background: #ff4081;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .product button:hover {
+    background: #e91e63;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="margin-top:90px;">
+
+  <!-- Center Title -->
+  <h2>Buy Nykaa Cosmetics Products Online</h2>
+
+  <!-- Hero Image -->
+  <div class="hero">
+    <img src="{{ url_for('static', filename='nyaaa.jpg')}}" alt="Nykaa Banner">
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products">
+
+    <!-- Product 1 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='nyklipstick.png')}}" alt="Nykaa Lipstick">
+      <p>Nykaa Lipstick</p>
+      <h4>Nykaa Matte to Last No Transfer Long Lasting Lipstick - Janvi(3.5g)</h4>
+      <pre>MRP: ₹599
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='nyknail.png')}}" alt="Nykaa Nail Polish">
+      <p>Nykaa Nail Polish</p>
+      <h4>Nykaa Insta Dry Fast Drying Nail Enamel Polish Rose Room 345 - Dusty Pink(9ml)</h4>
+      <pre>MRP: ₹229
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='nykfoundation.png')}}" alt="Nykaa Foundation">
+      <p>Nykaa Foundation</p>
+      <h4>Nykaa Superlight Serum Matte Filter Finish Skin Tint Foundation - 320Y</h4>
+      <pre>MRP: ₹899
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='nykeyeshadwo.png')}}" alt="Nykaa Eyeshadow">
+      <p>Nykaa Eyeshadow</p>
+      <h4>Nykaa Cosmetics Eye Go Bare 9 in 1 Highly Blendable Eyeshadow Palette(9g)</h4>
+      <pre>MRP: ₹980
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='nykperfume.png')}}" alt="Nykaa Perfume">
+      <p>Nykaa Perfume</p>
+      <h4>Moi By Nykaa Enchanted Bouquet Perfume With Peony, Strawberry & Jasmine For Women(30ml)</h4>
+      <pre>MRP: ₹649
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='nykoil.png')}}" alt="Nykaa Essential Oil">
+      <p>Nykaa Essential Oil</p>
+      <h4>Nykaa Naturals Lavender Essential Oil - Combats skin inflammation and Dandruff - 100% Natural(10ml)</h4>
+      <pre>MRP: ₹359
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 7 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='nykblush.png')}}" alt="Nykaa Blush">
+      <p>Nykaa Blush</p>
+      <h4>Nykaa Cosmetics Whipped Blurring Multi-use Blush Pot For Lips Cheeks & Eyes - Why so whipped(4g)</h4>
+      <pre>MRP: ₹599
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 8 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='nykcream.png')}}" alt="Nykaa Cream">
+      <p>Nykaa Cream</p>
+      <h4>Nykaa Glow All Day Illuminating Strobe Cream + Moisturising Primer + Highlighter - Rosy Radiance(30g)</h4>
+      <pre>MRP: ₹575
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 9 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='nykmascara.png')}}" alt="Nykaa Eye Mascara">
+      <p>Nykaa Eye Mascara</p>
+      <h4>Nykaa Oh My Brow! Eyebrow Mascara - Sirius Brown(4.2ml)</h4>
+      <pre>MRP: ₹699
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 10 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='nykloosepow.png')}}" alt="Nykaa Loose Powder">
+      <p>Nykaa Loose Powder</p>
+      <h4>Nykaa Cosmetics Matte to Last Pore Blurring Loose Powder Banana 03</h4>
+      <pre>MRP: ₹799
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

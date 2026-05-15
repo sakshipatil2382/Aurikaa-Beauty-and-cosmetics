@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Serum Store • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Page Content */
+  .container {
+    max-width: 1200px;
+    margin: 100px auto 50px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .container h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .container pre {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 40px;
+  }
+
+  /* Products Grid */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .product {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    text-align: center;
+  }
+
+  .product:hover { transform: translateY(-5px); }
+
+  .product img {
+    width: 100%; height: 250px; object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+  }
+
+  .product h4 { margin: 10px 0; font-size: 18px; }
+  .product p { color: #666; margin-bottom: 10px; }
+  .product pre { color: #444; font-size: 14px; text-align: left; }
+
+  .product button {
+    background: #ff6ec7; color: #fff; border: none;
+    padding: 10px 20px; border-radius: 50px;
+    cursor: pointer; font-weight: bold;
+    transition: 0.3s;
+  }
+  .product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Serum Store</h1>
+  <p>Find your perfect serum from our latest collection</p>
+
+  <div class="products">
+    <div class="product">
+      <img src="{{ url_for('static', filename='lorealserum.PNG')}}" alt="Loreal Serum">
+      <p>Loreal Serum</p>
+      <h4>L'Oreal Paris Hyaluron Moisture Hair Serum (80ml)</h4>
+      <pre>MRP: ₹419
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='diorserum.png')}}" alt="Dior Serum">
+      <p>Dior Serum</p>
+      <h4>DIOR Capture Totale Age-Defying Le Serum (50ml)</h4>
+      <pre>MRP: ₹15500
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='serum1.png')}}" alt="Cetaphil Serum">
+      <p>Cetaphil Serum</p>
+      <h4>Cetaphil Brightening Healthy Radiance Perfecting Serum 7X Power (30ml)</h4>
+      <pre>MRP: ₹1954
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='serum2image.png')}}" alt="Centella Serum">
+      <p>Centella Serum</p>
+      <h4>SKIN1004 Madagascar Centella Tone Brightening Capsule Serum (30ml)</h4>
+      <pre>MRP: ₹949
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='serum3.png')}}" alt="Uriage Serum">
+      <p>Uriage Serum</p>
+      <h4>Uriage Depiderm 20% Vitamin C Anti-Dark Spot Serum (30ml)</h4>
+      <pre>MRP: ₹2880
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='serum2.png')}}" alt="Plum Serum">
+      <p>Plum Serum</p>
+      <h4>Plum Mandarin & 15% Vitamin C Glow Face Serum (30ml)</h4>
+      <pre>MRP: ₹703
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

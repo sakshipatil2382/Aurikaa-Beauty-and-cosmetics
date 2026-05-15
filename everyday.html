@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Everyday Fragrances • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+.center-text {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 20px;
+}
+
+.product {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+
+.product:hover { transform: translateY(-5px); }
+
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.product h4 { margin: 10px 0; font-size: 16px; }
+.product p { color: #666; margin-bottom: 10px; }
+.product pre { color: #444; font-size: 14px; text-align: left; }
+
+.product button {
+  background: #ff6ec7;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="center-text">The Everyday Fragrances Store</div>
+
+<div class="products">
+  <!-- Product 1 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='ever1.png') }}" alt="Carlton London Perfume">
+    <p>Carlton London Perfume</p>
+    <h4>Carlton London Perfume Limited Edition Blush Perfume for Women (100ml)</h4>
+    <pre>                 MRP:₹876
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='ever2.png') }}" alt="And Love Muse Perfume">
+    <p>And Love Muse Perfume</p>
+    <h4>And Love Muse EDP Perfume For Women (50ml)</h4>
+    <pre>               MRP:₹540
+        inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='ever3.png') }}" alt="Carlton London Grace Perfume">
+    <p>Carlton London Grace Perfume</p>
+    <h4>Carlton London Grace Perfume For Women (100ml)</h4>
+    <pre>              MRP:₹662
+        inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='ever4.png') }}" alt="Bella Vita Perfume">
+    <p>Bella Vita Perfume</p>
+    <h4>Bella Vita Date Women Perfume (100ml)</h4>
+    <pre>                MRP:₹499
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='ever5.png') }}" alt="Moi by Nykaa Perfume">
+    <p>Moi by Nykaa Perfume</p>
+    <h4>Moi by Nykaa Joie De Vivre Citrus Fresh Travel Size Mini Perfume With Aqua notes For Women (16ml)</h4>
+    <pre>               MRP:₹237
+          inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='ever6.png') }}" alt="U. R. Lovely Perfume">
+    <p>U. R. Lovely Perfume</p>
+    <h4>Ramsons U. R. Lovely Eau De Parfum (30ml)</h4>
+    <pre>                  MRP:₹142
+             inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+</div>
+{% endblock %}

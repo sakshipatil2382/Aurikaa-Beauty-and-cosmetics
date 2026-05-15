@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Maybelline Products | Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+.center-text {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Products Grid */
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 20px;
+}
+.product {
+  background: #fff;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.product:hover { transform: translateY(-5px); }
+.product img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.product h4 {
+  margin: 15px 0 10px;
+  font-size: 16px; color: #333;
+}
+.product p { font-size: 14px; color: #666; }
+.product pre {
+  font-size: 14px;
+  color: #444;
+  text-align: left;
+}
+.product button {
+  margin-top: 10px;
+  background: linear-gradient(90deg, #ff6ec7, #6e8efb);
+  color: white; border: none; padding: 10px 15px;
+  border-radius: 30px; font-size: 14px;
+  font-weight: bold; cursor: pointer;
+  transition: 0.3s;
+}
+.product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="center-text">Buy Maybelline New York Products Online</div>
+
+<div class="products">
+  <!-- Product 1 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='maylipstick.png')}}" alt="Maybelline Lipstick">
+    <p>Maybelline Lipstick</p>
+    <h4>Maybelline New York Super Stay Matte Ink Liquid Lipstick, Lasts Up to 16 Hours - 70 Amazonian(5ml)</h4>
+    <pre>        MRP:₹749
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='mayfound.png')}}" alt="Maybelline Foundation">
+    <p>Maybelline Foundation</p>
+    <h4>Maybelline New York Super Stay Lumi-Matte Liquid Foundation - 115, 30H Wear, Transfer Proof(35ml)</h4>
+    <pre>           MRP:₹825
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='maycompact.png')}}" alt="Maybelline Compact">
+    <p>Maybelline Compact</p>
+    <h4>Maybelline New York Fit Me Matte + Poreless 16H Oil Control Compact Powder - 128 Warm Nude(6g)</h4>
+    <pre>         MRP:₹269
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='maymascara.png')}}" alt="Maybelline Mascara">
+    <p>Maybelline Mascara</p>
+    <h4>Maybelline New York Hypercurl Waterproof Mascara, Smudge & Highly Pigmented Very Black(9.2ml)</h4>
+    <pre>              MRP:₹429
+        inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='maykajol.png')}}" alt="Maybelline Kajal">
+    <p>Maybelline Kajal</p>
+    <h4>Maybelline New York Colossal Kajal Super Black, 2X Darker & 2X Colossal, Matte Finish Kajal(0.35g)</h4>
+    <pre>         MRP:₹369
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='mayeyeshadow.png')}}" alt="Maybelline Eyeshadow">
+    <p>Maybelline Eyeshadow</p>
+    <h4>Maybelline New York The Blushed Nudes Eyeshadow Palette, 12 Highly Blendable Shades - Blush(9gm)</h4>
+    <pre>         MRP:₹999
+        inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 7 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='maymakeupremover.png')}}" alt="Maybelline Makeup Remover">
+    <p>Maybelline Makeup Remover</p>
+    <h4>Maybelline New York Biphase Eye + Lip Makeup Remover for Waterproof Makeup, Fragrance-Free, 40ml</h4>
+    <pre>       MRP:₹150
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 8 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='mayblush.png')}}" alt="Maybelline Blush">
+    <p>Maybelline Blush</p>
+    <h4>Maybelline New York New Fit Me Mono Blush, Up To 16Hr Long-lasting Cheek Blush - 50 Revolutionary(4.5gm)</h4>
+    <pre>       MRP:₹599
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 9 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='mayliner.png')}}" alt="Maybelline Liner">
+    <p>Maybelline Liner</p>
+    <h4>Maybelline New York Lasting Drama Gel Eyeliner With Expert Eyeliner Brush - 01 Black(2.5g)</h4>
+    <pre>       MRP:₹880
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 10 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='mayprimer.png')}}" alt="Maybelline Primer">
+    <p>Maybelline Primer</p>
+    <h4>Maybelline New York Fit Me Primer, Oil free and Non Comedogenic Formula - Dewy+Smooth Primer(30ml)</h4>
+    <pre>          MRP:₹619
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Makeup Collection | Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Main Content */
+.main-content {
+  padding: 50px 20px;
+}
+.main-content h1 {
+  font-weight: bold;
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #333;
+  text-align: left;
+}
+.main-content p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+/* Circle Categories */
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 30px;
+}
+.category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 120px;
+  cursor: pointer;
+}
+.category img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff6ec7;
+  transition: transform 0.3s;
+}
+.category img:hover {
+  transform: scale(1.1);
+}
+.category span {
+  font-weight: bold;
+  color: #333;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 600px) {
+  .categories {
+    justify-content: center;
+  }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="main-content">
+  <h1>The Makeup Store</h1>
+  <p>Discover a limitless range of makeup</p>
+
+  <div class="categories">
+    <a href="/lipstick" class="category">
+      <img src="{{ url_for('static', filename='lipstick.png')}}" alt="Lipsticks">
+      <span>Lipsticks</span>
+    </a>
+    <a href="/foundation" class="category">
+      <img src="{{ url_for('static', filename='foundation.png')}}" alt="Foundation">
+      <span>Foundation</span>
+    </a>
+    <a href="/eyeliner" class="category">
+      <img src="{{ url_for('static', filename='eyelinear.png')}}" alt="Eyeliner">
+      <span>Eyeliner</span>
+    </a>
+    <a href="/compact" class="category">
+      <img src="{{ url_for('static', filename='compact.png')}}" alt="Compact">
+      <span>Compact</span>
+    </a>
+    <a href="/faceprimer" class="category">
+      <img src="{{ url_for('static', filename='faceprimer.png')}}" alt="Face Primer">
+      <span>Face Primer</span>
+    </a>
+    <a href="/blush" class="category">
+      <img src="{{ url_for('static', filename='blush.png')}}" alt="Blush">
+      <span>Blush</span>
+    </a>
+    <a href="/mascara" class="category">
+      <img src="{{ url_for('static', filename='mascara.png')}}" alt="Mascara">
+      <span>Mascara</span>
+    </a>
+    <a href="/nailpolish" class="category">
+      <img src="{{ url_for('static', filename='nailpolish.png')}}" alt="Nail Polish">
+      <span>Nail Polish</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

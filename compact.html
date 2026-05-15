@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Compact Store • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Page-specific CSS for Compact Store */
+.container {
+  max-width: 1200px;
+  margin: 100px auto 50px;
+  padding: 20px;
+  text-align: center;
+}
+
+.container h1 {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.container p {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 40px;
+}
+
+/* Products */
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.product {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+
+.product:hover { transform: translateY(-5px); }
+
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.product h4 { margin: 10px 0; font-size: 18px; }
+.product p { color: #666; margin-bottom: 10px; }
+.product pre { color: #444; font-size: 14px; text-align: left; }
+
+.product button {
+  background: #ff6ec7;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Compact Store</h1>
+  <p>Find your perfect compact from our latest collection</p>
+
+  <div class="products">
+    <!-- Product 1 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lorealcompat.png') }}" alt="L'Oreal Compact Powder">
+      <p>loreal Powder</p>
+      <h4>L'Oreal Paris True Match Super Blendable Powder - F.2/C.2 Rose Vanilla (9gm)</h4>
+      <pre>                  MRP:₹999
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='maycompact.png') }}" alt="Maybeline Compact">
+      <p>Maybeline compact Powder</p>
+      <h4>Maybelline New York Fit Me Matte + Poreless 16H Oil Control Compact Powder - 128 Warm Nude (6g)</h4>
+      <pre>                     MRP:₹269
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='sugarcompact.png') }}" alt="Sugar Compact Powder">
+      <p>sugar compact</p>
+      <h4>SUGAR Dream Cover SPF15 Mattifying Compact - 10 Latte (6g)</h4>
+      <pre>                    MRP:₹549
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='chanelcomp.png') }}" alt="Chanel Compact">
+      <p>chanel compact</p>
+      <h4>CHANEL ULTRA LE TEINT ULTRAWEAR - ALL-DAY COMFORT FLAWLESS FINISH COMPACT FOUNDATION - B10 (13g)</h4>
+      <pre>                   MRP:₹6350
+              inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='esteecompact.png') }}" alt="Estee Compact">
+      <p>Estee Powder</p>
+      <h4>Estee Lauder Double Wear Stay-In-Place Matte Powder - 5W2 Rich Caramel (12g)</h4>
+      <pre>                  MRP:₹4800
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='compact1.png') }}" alt="e.l.f. Compact Powder">
+      <p>elf Powder</p>
+      <h4>e.l.f. Cosmetics Halo Glow Powder Filter - Fair Warm (10g)</h4>
+      <pre>                   MRP:₹1800
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

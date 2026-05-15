@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Fragrances • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+.main-content {
+  padding: 50px 20px;
+}
+.main-content h1 {
+  font-weight: bold;
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #333;
+  text-align: left;
+}
+.main-content p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 40px;
+  text-align: left;
+}
+.main-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 40px;
+}
+
+/* Circle Categories */
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 30px;
+}
+.category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 120px;
+  cursor: pointer;
+}
+.category img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ff6ec7;
+  transition: transform 0.3s;
+}
+.category img:hover { transform: scale(1.1); }
+.category span { font-weight: bold; color: #333; }
+
+/* Responsive for smaller screens */
+@media (max-width: 600px) {
+  .categories { justify-content: center; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="main-content">
+  <h1>Best of Global Fragrances</h1>
+  <p>Find Your Signature Scent</p>
+
+  <img src="{{ url_for('static', filename='fre1.png') }}" alt="Fragrance Hero">
+
+  <div class="categories">
+    <a href="/bodymists" class="category">
+      <img src="{{ url_for('static', filename='bodymists.png') }}" alt="Body Mists">
+      <span>Body Mists</span>
+    </a>
+    <a href="/luxury" class="category">
+      <img src="{{ url_for('static', filename='ultraluxe.png') }}" alt="Luxury">
+      <span>Luxury</span>
+    </a>
+    <a href="/everyday" class="category">
+      <img src="{{ url_for('static', filename='everyday.png') }}" alt="Everyday">
+      <span>Everyday</span>
+    </a>
+    <a href="/giftsets" class="category">
+      <img src="{{ url_for('static', filename='giftsets.png') }}" alt="Gift Sets">
+      <span>Gift Sets</span>
+    </a>
+    <a href="/minis" class="category">
+      <img src="{{ url_for('static', filename='minis.png') }}" alt="Minis">
+      <span>Minis</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

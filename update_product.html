@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #f4f7f6;
+    }
+    .update-container {
+        max-width: 850px;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0px 10px 30px rgba(0,0,0,0.1);
+    }
+    .form-group-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 22px;
+    }
+    .label-box {
+        flex: 0 0 180px;
+        font-weight: 600;
+        color: #444;
+        font-size: 15px;
+    }
+    .input-box {
+        flex: 1;
+    }
+    .form-control {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid #d1d1d1;
+        border-radius: 6px;
+        transition: border-color 0.3s;
+    }
+    .form-control:focus {
+        border-color: #28a745;
+        outline: none;
+    }
+    .btn-save {
+        background-color: #28a745;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 16px;
+    }
+    .btn-cancel {
+        background-color: #f8f9fa;
+        color: #333;
+        padding: 12px 30px;
+        text-decoration: none;
+        border-radius: 6px;
+        margin-left: 15px;
+        border: 1px solid #ccc;
+        font-weight: bold;
+    }
+    .btn-save:hover { background-color: #218838; }
+</style>
+
+<div class="container">
+    <div class="update-container">
+        <h2 style="margin-bottom: 30px; color: #333; font-weight: 700;">Update Product Details</h2>
+        
+        <form method="POST">
+            <div class="form-group-row">
+                <div class="label-box">Product ID:</div>
+                <div class="input-box">
+                    <input type="text" value="{{ product.id }}" class="form-control" style="background-color: #f1f1f1;" readonly>
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="label-box">Product Name:</div>
+                <div class="input-box">
+                    <input type="text" name="name" value="{{ product.name }}" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="label-box">Image Filename:</div>
+                <div class="input-box">
+                    <input type="text" name="image" value="{{ product.image }}" class="form-control">
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="label-box">Price (₹):</div>
+                <div class="input-box">
+                    <input type="number" step="0.01" name="price" value="{{ product.price }}" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="label-box">Brand:</div>
+                <div class="input-box">
+                    <input type="text" name="brand" value="{{ product.brand }}" class="form-control">
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="label-box">Category:</div>
+                <div class="input-box">
+                    <input type="text" name="category" value="{{ product.category }}" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="label-box">Subcategory:</div>
+                <div class="input-box">
+                    <input type="text" name="subcategory" value="{{ product.subcategory }}" class="form-control">
+                </div>
+            </div>
+
+            <div class="form-group-row" style="align-items: flex-start;">
+                <div class="label-box" style="padding-top: 10px;">Description:</div>
+                <div class="input-box">
+                    <textarea name="description" class="form-control" rows="5">{{ product.description }}</textarea>
+                </div>
+            </div>
+
+            <div class="form-group-row" style="margin-top: 40px;">
+                <div class="label-box"></div>
+                <div class="input-box">
+                    <button type="submit" class="btn-save">Save Changes</button>
+                    <a href="{{ url_for('manage_products') }}" class="btn-cancel">Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

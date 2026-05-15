@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Chanel Products • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Page-specific CSS for Chanel products */
+
+.center-text {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Products Grid */
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 20px;
+}
+
+.product {
+  background: #fff;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+}
+
+.product img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.product h4 {
+  margin: 10px 0 5px;
+  font-size: 14px;
+  color: #333;
+}
+
+.product p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.product pre {
+  font-size: 13px;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.product button {
+  margin-top: 10px;
+  background: linear-gradient(90deg, #ff6ec7, #6e8efb);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.product button:hover {
+  background: #e60073;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Center Sentence -->
+<div class="center-text">Buy CHANEL Products Online</div>
+
+<img src="{{ url_for('static', filename='chanelbeauty.png') }}" height="500" width="1200">
+
+<!-- Products Section -->
+<div class="products">
+  <!-- Product 1 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='chanelfreg.png') }}" alt="Chanel Perfume">
+    <p>Chanel Perfume</p>
+    <h4>CHANEL CHANCE EAU SPLENDIDE EAU DE PARFUM SPRAY(100ml)</h4>
+    <pre>MRP:₹16750
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='chanellip.png') }}" alt="Chanel Lipstick">
+    <p>Chanel Lipstick</p>
+    <h4>CHANEL LE ROUGE DUO ULTRA TENUE ULTRA WEAR LIQUID LIP COLOUR - LIGHT MAUVE(8ml)</h4>
+    <pre>MRP:₹5927
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='chanelfoun.png') }}" alt="Chanel Foundation">
+    <p>Chanel Foundation</p>
+    <h4>CHANEL LES BEIGES WATER-FRESH TINT FOUNDATION - MEDIUM LIGHT(30ml)</h4>
+    <pre>MRP:₹9550
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='chanelblush.png') }}" alt="Chanel Blush">
+    <p>Chanel Blush</p>
+    <h4>CHANEL Joues Contraste Powder Blush -170 Rose glacier 3.5g</h4>
+    <pre>MRP:₹7300
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='chanelsunscreen.png') }}" alt="Chanel Sunscreen">
+    <p>Chanel Sunscreen</p>
+    <h4>CHANEL UV ESSENTIEL PROTECTION SUNSCREEN SPF 50(30ml)</h4>
+    <pre>MRP:₹5950
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='chaneleyecrem.png') }}" alt="Chanel Eye Cream">
+    <p>Chanel Eye Cream</p>
+    <h4>CHANEL LE LIFT EYE CREAM SMOOTHS & FIRMS(15g)</h4>
+    <pre>MRP:₹8450
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 7 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='chanelmicroliquid.png') }}" alt="Chanel Micro Liquid">
+    <p>Chanel Micro Liquid</p>
+    <h4>CHANEL HYDRA BEAUTY MICRO LIQUID ESSENCE (150ml)</h4>
+    <pre>MRP:₹9250
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 8 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='chanelclean.png') }}" alt="Chanel Cleansing">
+    <p>Chanel Cleansing</p>
+    <h4>CHANEL LA MOUSSE CAMELLIA CLEANSING / CREAM-TO-FOAM(150ml)</h4>
+    <pre>MRP:₹5949
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 9 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='chaneleye.png') }}" alt="Chanel Eyeliner">
+    <p>Chanel Eyeliner</p>
+    <h4>CHANEL STYLO OMBRE ET CONTOUR 3-IN-1 EYELINER - ROUGE NOIR(0.8g)</h4>
+    <pre>MRP:₹3750
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 10 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='chanelcomp.png') }}" alt="Chanel Compact">
+    <p>Chanel Compact</p>
+    <h4>CHANEL ULTRA LE TEINT COMPACT FOUNDATION - B10(13g)</h4>
+    <pre>MRP:₹6350
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+</div>
+{% endblock %}

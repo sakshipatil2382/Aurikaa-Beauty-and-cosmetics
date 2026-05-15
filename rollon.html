@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Roll-ons • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+  
+  .container {
+    max-width: 1200px;
+    margin: 100px auto 50px;
+    padding: 20px;
+    text-align: center;
+  }
+  .container h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .container p {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 40px;
+  }
+
+  /* Products */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .product {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    text-align: center;
+  }
+  .product:hover { transform: translateY(-5px); }
+  .product img {
+    width: 100%; height: 250px; object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+  }
+  .product h4 { margin: 10px 0; font-size: 14px; }
+  .product p { color: #666; margin-bottom: 10px; }
+  .product pre { color: #444; font-size: 14px; text-align: left; }
+  .product button {
+    background: #ff6ec7; color: #fff; border: none;
+    padding: 10px 20px; border-radius: 50px;
+    cursor: pointer; font-weight: bold;
+    transition: 0.3s;
+  }
+  .product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Roll-ons Store</h1>
+  <p>Find your perfect product from our latest collection</p>
+
+  <div class="products">
+    <!-- Product 1 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='roll1.png') }}" alt="Roll-ons">
+      <p>Earth Rhythm Roll-on</p>
+      <h4>Earth Rhythm 5% AHA Detan Underarm Roll On Reduces Pigmentation Citrus Fresh No Aluminium - Detan Deo(50g)</h4>
+      <pre>          MRP: ₹314
+           inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='roll2.png') }}" alt="Roll-ons">
+      <p>NIVEA Roll-on</p>
+      <h4>NIVEA 72H Active Protection With Pearl Extract Deo Underarm Roll On - Smooth Skin, Odor Protection(50ml)</h4>
+      <pre>          MRP: ₹199
+           inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='roll3.png') }}" alt="Roll-on">
+      <p>Be Bodywise Roll-on</p>
+      <h4>Be Bodywise 6% AHA BHA Underarm Roll On - Advanced Formulation for Pigmentation & Odour Control(50ml)</h4>
+      <pre>             MRP: ₹399
+             inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='roll4.png') }}" alt="Roll-on">
+      <p>Dove Roll-on</p>
+      <h4>Dove Eventone Deodorant Roll on for Women(50ml)</h4>
+      <pre>           MRP: ₹155
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='roll5.png') }}" alt="">
+      <p>Plum BodyLovin Roll-On</p>
+      <h4>Plum BodyLovin Vanilla Vibes Deodorant Roll-On Controls Underarm Odor(50ml)</h4>
+      <pre>            MRP: ₹270
+             inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='roll6.png') }}" alt="Roll-On">
+      <p>Earth Rhythm Roll-On</p>
+      <h4>Earth Rhythm Brightening & Exfoliating Deodorant Stick - Brightening Deo(30 g)</h4>
+      <pre>           MRP: ₹374
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

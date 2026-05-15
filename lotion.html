@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Body Lotions & Creams - Aurikaa{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Body Lotion & Creams Store</h1>
+  <p>Find your perfect product from our latest collection</p>
+
+  <!-- Products -->
+  <div class="products">
+    <!-- Product 1 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lotions1.png')}}" alt="Vaseline Lotion">
+      <p>Vaseline lotion</p>
+      <h4>Vaseline Gluta-Hya Dewy Radiance Lotion Bright, Glowing Skin Glutathione Infused Moisturizer(200ml)</h4>
+      <pre>MRP:₹285
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lotions2.png')}}" alt="Nivea Serum">
+      <p>Nivea serum</p>
+      <h4>NIVEA Deep Moisture Serum Vit E Body Lotion 72H Intense Moisturization Almond Oil Dry Very Dry Skin(600ml)</h4>
+      <pre>MRP:₹570
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lotions3.png')}}" alt="Wishcare Serum">
+      <p>Wishcare serum</p>
+      <h4>Wishcare Sunscreen Body Lotion SPF 50 Broad Spectrum PA+++ UVA & UVB Protection - Body Sunscreen(200ml)</h4>
+      <pre>MRP:₹399
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lotions4.png')}}" alt="Plum Bodywash">
+      <p>Plum bodywash</p>
+      <h4>Plum BodyLovin Marshmallow Melt Body Lotion With Shea Butter for Dry, Normal & All Skin type(400ml)</h4>
+      <pre>MRP:₹426
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lotions5.png')}}" alt="Nykaa Body Lotion">
+      <p>Nykaa body lotion</p>
+      <h4>Nykaa Wanderlust Dreaming of Paris Fruity Moisturising Body Lotion with Champagne and Berries(300ml)</h4>
+      <pre>MRP:₹358
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lotions6.png')}}" alt="Aravi Lotion">
+      <p>Aravi lotion</p>
+      <h4>Aravi Organic Oil-Free SPF50+ Sunscreen Body Lotion With PA++++, Hyaluronic Acid & Niacinamide(200ml)</h4>
+      <pre>MRP:₹369
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Hair Dryers • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+.container {
+  max-width: 1200px;
+  margin: 100px auto 50px;
+  padding: 20px;
+  text-align: center;
+}
+.container h1 {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.container p {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 40px;
+}
+
+/* Products */
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.product {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+.product:hover {transform: translateY(-5px);}
+.product img {
+  width: 100%; height: 250px; object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+.product h4 {margin: 10px 0; font-size: 16px;}
+.product p {color: #666; margin-bottom: 10px;}
+.product pre {color: #444; font-size: 14px; text-align: left;}
+.product button {
+  background: #ff6ec7; color: #fff; border: none;
+  padding: 10px 20px; border-radius: 50px;
+  cursor: pointer; font-weight: bold;
+  transition: 0.3s;
+}
+.product button:hover {background: #e60073;}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Hair Dryer Store</h1>
+  <p>Find your perfect from our latest collection</p>
+
+  <div class="products">
+    <div class="product">
+      <img src="{{ url_for('static', filename='hairdrier1.png') }}" alt="hairdryer">
+      <p>Alan Truman hair dryer</p>
+      <h4>Alan Truman Blow Dryer Brush for Everyday Blowouts & Blow-styling at home - Gold Ceramic</h4>
+      <pre>              MRP:₹2549
+           inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="{{ url_for('static', filename='hairdry2.png') }}" alt="hairdryer">
+      <p>AGARO Professional Hair Dryer</p>
+      <h4>AGARO HD-1120 Professional Hair Dryer 2000W AC Motor, Concentrator & Diffuser, 2 Speed & 3 Temp (1 piece)</h4>
+      <pre>               MRP:₹1499
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="{{ url_for('static', filename='hairdry3.png') }}" alt="hairdryer">
+      <p>Hair Styler</p>
+      <h4>Ikonic Me 3 In 1 Express Styler - Pink(850 g)</h4>
+      <pre>              MRP:₹2112
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="{{ url_for('static', filename='hairdry4.png') }}" alt="hairdryer">
+      <p>Hair Dryer</p>
+      <h4>Philips Hair Dryer (HP8100/46)</h4>
+      <pre>            MRP:₹1999
+           inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="{{ url_for('static', filename='hairdry5.png') }}" alt="hairdryer">
+      <p>Dryer and Styler</p>
+      <h4>GHD Duet Style Professional 2-in-1 Hot Air Styler Black Hair Straightener (1 pc)</h4>
+      <pre>          MRP:₹43000
+         inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="{{ url_for('static', filename='hairdry6.png') }}" alt="hairdryer">
+      <p>Hair Dryer</p>
+      <h4>Dyson Supersonic Hair Dryer - Prussian Blue & Rich Copper (330 g)</h4>
+      <pre>              MRP:₹29900
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Foundation Products • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+.container {
+  max-width: 1200px;
+  margin: 100px auto 50px;
+  padding: 20px;
+  text-align: center;
+}
+.container h1 { font-size: 36px; font-weight: bold; margin-bottom: 10px; }
+.container p { font-size: 18px; color: #444; margin-bottom: 40px; }
+
+.products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.product { background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: 0.3s; text-align: center; }
+.product:hover { transform: translateY(-5px); }
+.product img { width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 15px; }
+.product h4 { margin: 10px 0; font-size: 18px; }
+.product p { color: #666; margin-bottom: 10px; }
+.product pre { color: #444; font-size: 14px; text-align: left; }
+.product button { background: #ff6ec7; color: #fff; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+.product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Foundation Store</h1>
+  <p>Find your perfect foundation from our latest collection</p>
+
+  <div class="products">
+    <div class="product">
+      <img src="{{ url_for('static', filename='lorealfound.png') }}" alt="L'Oreal Foundation">
+      <p>loreal foundation</p>
+      <h4>L'Oreal Paris Infallible 32H Fresh Wear Foundation - Natural Beige 125/Warm Undertone(30ml)</h4>
+      <pre>             MRP:₹1099
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='mayfound.png') }}" alt="Maybelline Foundation">
+      <p>Maybelline Foundation</p>
+      <h4>Maybelline New York Super Stay Lumi-Matte Liquid Foundation - 115, 30H Wear, Transfer Proof(35ml)</h4>
+      <pre>              MRP:₹825
+         inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='nykfoundation.png') }}" alt="Nykaa Foundation">
+      <p>Nykaa Foundation</p>
+      <h4>Nykaa Superlight Serum Matte Filter Finish Skin Tint Foundation - 320Y</h4>
+      <pre>           MRP:₹899
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='sugrf.png') }}" alt="Sugar Foundation">
+      <p>Sugar Foundation</p>
+      <h4>SUGAR Ace Of Face Dewy Foundation - 07 Vanilla Latte(30ml)</h4>
+      <pre>           MRP:₹799
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='chanelfoun.png') }}" alt="Chanel Foundation">
+      <p>Chanel Foundation</p>
+      <h4>CHANEL LES BEIGES WATER-FRESH TINT FOUNDATION - MEDIUM LIGHT(30ml)</h4>
+      <pre>          MRP:₹9550
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='diorfoun.png') }}" alt="Dior Foundation">
+      <p>Dior Foundation</p>
+      <h4>DIOR Forever Skin Glow 24h Hydrating Radiant Foundation - 2 Neutral(30ml)</h4>
+      <pre>             MRP:₹6300
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

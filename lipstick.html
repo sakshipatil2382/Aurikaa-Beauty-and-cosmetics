@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Lipstick Products - Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .container h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+
+  .container p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 40px;
+  }
+
+  /* Products Grid */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 products per row */
+    gap: 20px;
+  }
+
+  .product {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column; /* stack items inside product vertically */
+  }
+
+  .product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  .product img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  .product h4 {
+    font-size: 16px;
+    margin: 10px 0;
+    min-height: 50px; /* uniform height */
+    overflow: hidden;
+  }
+
+  .product p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 5px;
+  }
+
+  .product pre {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+  }
+
+  .product button {
+    background-color: #ff6ec7 !important; /* force pink color */
+    color: #fff !important;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: auto; /* push button to bottom */
+  }
+
+  .product button:hover {
+    background-color: #ff3eb0 !important;
+  }
+
+  /* Responsive */
+  @media screen and (max-width: 992px) {
+    .products {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    .products {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>The Lipstick Store</h1>
+    <p>Find your perfect shade from our latest collection</p>
+
+    <div class="products">
+        <!-- Product 1 -->
+        <div class="product">
+            <img src="{{ url_for('static', filename='lipstick1.png') }}" alt="lipstick1">
+            <p>Matte Lipstick</p>
+            <h4>Charlotte Tilbury Matte Revolution - Love Talk (3.5g)</h4>
+            <pre>MRP: ₹3650
+inclusive of all taxes</pre>
+            <button onclick="window.location.href='/cart'">Add to Cart</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product">
+            <img src="{{ url_for('static', filename='chanellip.png') }}" alt="Chanel Lipstick">
+            <p>Chanel Lipstick</p>
+            <h4>CHANEL LE ROUGE DUO ULTRA TENUE ULTRA WEAR LIQUID LIP COLOUR - LIGHT MAUVE (8ml)</h4>
+            <pre>MRP: ₹5927
+inclusive of all taxes</pre>
+            <button onclick="window.location.href='/cart'">Add to Cart</button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product">
+            <img src="{{ url_for('static', filename='maylipstick.png') }}" alt="Maybelline Lipstick">
+            <p>Maybelline Lipstick</p>
+            <h4>Maybelline New York Super Stay Matte Ink Liquid Lipstick - 70 Amazonian (5ml)</h4>
+            <pre>MRP: ₹749
+inclusive of all taxes</pre>
+            <button onclick="window.location.href='/cart'">Add to Cart</button>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product">
+            <img src="{{ url_for('static', filename='nyklipstick.png') }}" alt="Nykaa Lipstick">
+            <p>Nykaa Lipstick</p>
+            <h4>Nykaa Matte to Last No Transfer Long Lasting Lipstick - Janvi (3.5g)</h4>
+            <pre>MRP: ₹599
+inclusive of all taxes</pre>
+            <button onclick="window.location.href='/cart'">Add to Cart</button>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product">
+            <img src="{{ url_for('static', filename='sugarlip.png') }}" alt="Sugar Lipstick">
+            <p>Sugar Lipstick</p>
+            <h4>SUGAR Glide Peptide Serum Lipstick - 02 Positano Peach (4.2g)</h4>
+            <pre>MRP: ₹499
+inclusive of all taxes</pre>
+            <button onclick="window.location.href='/cart'">Add to Cart</button>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product">
+            <img src="{{ url_for('static', filename='diorlip.png') }}" alt="Dior Lipstick">
+            <p>Dior Lipstick</p>
+            <h4>DIOR Addict Lipstick - 667 - Diormania (3.2g)</h4>
+            <pre>MRP: ₹4700
+inclusive of all taxes</pre>
+            <button onclick="window.location.href='/cart'">Add to Cart</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

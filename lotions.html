@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Lotions & Body Care - Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.container h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.container p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 per row */
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.product {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  padding: 15px;
+  transition: transform 0.3s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+}
+
+.product img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product p {
+  font-weight: bold;
+  margin-top: 10px;
+  font-size: 16px;
+  color: #333;
+}
+
+.product h4 {
+  font-size: 15px;
+  margin: 10px 0;
+  color: #444;
+  line-height: 1.4;
+}
+
+.product pre {
+  font-size: 14px;
+  color: #000;
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+
+.product button {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 16px;
+  background: #ff6ec7;
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.product button:hover {
+  background: #e60073;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr); /* tablet 2 per row */
+  }
+}
+
+@media (max-width: 600px) {
+  .products {
+    grid-template-columns: 1fr; /* mobile 1 per row */
+  }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Lotions Store</h1>
+  <p>Find your perfect product from our latest collection</p>
+
+  <div class="products">
+    <!-- Product 1 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lotion1.png')}}" alt="Sol de Janeiro">
+      <p>Lotion</p>
+      <h4>Sol de Janeiro Beija Flor Collagen-Boosting Elasti-Cream with Bio-Retinol & Squalane (240ml)</h4>
+      <pre>MRP: ₹4930
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lotion2.png')}}" alt="Joy Lotion">
+      <p>Joy Lotion</p>
+      <h4>Joy Honey & Almonds Advanced Nourishing Lightweight Body Lotion With Shea Butter (750ml)</h4>
+      <pre>MRP: ₹358
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lotion3.png')}}" alt="Ponds">
+      <p>Ponds</p>
+      <h4>Ponds Hydra Miracle Body Gel Lotion With Hyaluronic (380ml)</h4>
+      <pre>MRP: ₹519
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lotion4.png')}}" alt="Vaseline Sun Protect">
+      <p>Vaseline Sun Protect</p>
+      <h4>Vaseline Sun Protect SPF 30 Body Lotion With UVA + UVB PA+++ (600ml)</h4>
+      <pre>MRP: ₹653
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lotion5.png')}}" alt="Wishcare Sunscreen">
+      <p>Wishcare Sunscreen</p>
+      <h4>Wishcare Sunscreen Body Lotion SPF 50 Broad Spectrum PA+++ UVA & UVB Protection (200ml)</h4>
+      <pre>MRP: ₹399
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lotion6.png')}}" alt="Plum BodyLovin">
+      <p>Plum BodyLovin</p>
+      <h4>Plum BodyLovin' Vanilla Caramello Body Lotion for Dry, Normal & All Skin Type (400ml)</h4>
+      <pre>MRP: ₹380
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

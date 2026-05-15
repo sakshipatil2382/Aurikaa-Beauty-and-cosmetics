@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Aurikaa - Beauty & Care{% endblock %}</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background: #f9f9f9;
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar Styling */
+    .navbar {
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+      padding: 15px 30px;
+      background: linear-gradient(90deg, #ff6ec7, #6e8efb);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .navbar-left { 
+      display: flex; 
+      align-items: center; 
+      gap: 25px; 
+    }
+
+    .logo {
+      font-size: 32px; 
+      font-weight: 800; 
+      font-style: italic;
+      color: #fff; 
+      text-transform: uppercase; 
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0px #ff1493, 3px 3px 0px #000;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .logo:hover {
+      transform: scale(1.05) skewX(-5deg);
+    }
+
+    /* Search Bar Styling */
+    .search-form {
+      display: flex; 
+      background: white; 
+      border-radius: 50px;
+      overflow: hidden; 
+      width: 300px;
+      transition: 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .search-form:focus-within {
+      width: 350px;
+      border-color: #ffd700;
+    }
+
+    .search-form input {
+      border: none; 
+      padding: 10px 20px; 
+      width: 100%;
+      font-size: 14px; 
+      outline: none;
+      color: #333;
+    }
+
+    .search-form button {
+      background: #ff4081; 
+      border: none; 
+      color: white;
+      padding: 0 20px; 
+      cursor: pointer; 
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .search-form button:hover { 
+      background: #e60073; 
+    }
+
+    /* Navigation Links */
+    nav ul { 
+      display: flex; 
+      list-style: none; 
+      gap: 20px; 
+      align-items: center;
+    }
+
+    nav ul li a {
+      text-decoration: none; 
+      color: white; 
+      font-weight: 500; 
+      transition: 0.3s;
+      font-size: 15px;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    nav ul li a:hover { 
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffd700; 
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+    }
+
+    /* Flash Messages */
+    .flash-container {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      z-index: 2000;
+      width: 300px;
+    }
+
+    .alert {
+      padding: 15px;
+      background-color: #444;
+      color: white;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      animation: slideIn 0.4s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Footer */
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 50px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .navbar { flex-direction: column; gap: 15px; padding: 15px; }
+      .navbar-left { flex-direction: column; width: 100%; }
+      .search-form { width: 100%; }
+      nav ul { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-left">
+      <a href="{{ url_for('home') }}" class="logo">Aurikaa</a>
+      
+      <form class="search-form" action="{{ url_for('search') }}" method="GET">
+        <input type="text" name="q" placeholder="Search product name..." value="{{ query if query else '' }}" required>
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('product') }}">Products</a></li>
+        <li><a href="{{ url_for('brands') }}">Brands</a></li>
+        <li><a href="{{ url_for('cart') }}">Cart</a></li>
+        
+        {% if current_user.is_authenticated %}
+          <li><a href="{{ url_for('orders') }}">Orders</a></li>
+          <li><a href="{{ url_for('logout') }}" style="color: #ffdae9;">Logout</a></li>
+        {% else %}
+          <li><a href="{{ url_for('login') }}">Login</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  <div class="flash-container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Aurikaa Beauty & Care. All rights reserved.</p>
+  </footer>
+
+  <script>
+    setTimeout(function() {
+      let alerts = document.querySelectorAll('.alert');
+      alerts.forEach(alert => {
+        alert.style.display = 'none';
+      });
+    }, 5000);
+  </script>
+
+</body>
+</html>

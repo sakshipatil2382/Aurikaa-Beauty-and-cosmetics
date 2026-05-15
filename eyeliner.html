@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Eyeliner Products • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+.center-text {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 20px;
+}
+
+.product {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+
+.product:hover { transform: translateY(-5px); }
+
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.product h4 { margin: 10px 0; font-size: 18px; }
+.product p { color: #666; margin-bottom: 10px; }
+.product pre { color: #444; font-size: 14px; text-align: left; }
+
+.product button {
+  background: #ff6ec7;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="center-text">The Eyeliner Store</div>
+
+<div class="products">
+  <!-- Product 1 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='mayliner.png') }}" alt="Maybelline Liner">
+    <p>Maybelline liner</p>
+    <h4>Maybelline New York Lasting Drama Gel Eyeliner With Expert Brush - 01 Black (2.5g)</h4>
+    <pre>                   MRP:₹599
+               inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='sugareyelinear.png') }}" alt="Sugar Eyeliner">
+    <p>SUGAR Eyeliner</p>
+    <h4>SUGAR Maximeyes Drama Magnetic Eyelashes & Eyeliner - 02 Exceptional (3ml)</h4>
+    <pre>                 MRP:₹699
+            inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='chaneleye.png') }}" alt="Chanel Eyeliner">
+    <p>Chanel Eyeliner</p>
+    <h4>CHANEL STYLO OMBRE ET CONTOUR 3-IN-1 Eyeshadow-Eyeliner-Kohl Pencil - ROUGE NOIR (0.8g)</h4>
+    <pre>                 MRP:₹3750
+            inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='dioreyeliner.png') }}" alt="Dior Eyeliner">
+    <p>Dior Eyeliner</p>
+    <h4>DIOR DIORshow On Stage Crayon Waterproof Kohl Eyeliner - 594 Brown (1.2 g)</h4>
+    <pre>                  MRP:₹3400
+           inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='linear1.png') }}" alt="Kay Beauty Eyeliner">
+    <p>Kay Beauty</p>
+    <h4>Kay Beauty Quick Dry Liquid Eyeliner - Sizzling Mocha (3ml)</h4>
+    <pre>             MRP:₹509
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='linear2.png') }}" alt="Swiss Beauty Eyeliner">
+    <p>Swiss Beauty</p>
+    <h4>Swiss Beauty Holographic Eyeliner - 1 Milky Way (0.2 g)</h4>
+    <pre>            MRP:₹359
+        inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+</div>
+{% endblock %}

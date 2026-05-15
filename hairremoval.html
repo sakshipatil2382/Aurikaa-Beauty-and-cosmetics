@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Hair Removal • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+.container {
+  max-width: 1200px;
+  margin: 100px auto 50px;
+  padding: 20px;
+  text-align: center;
+}
+.container h1 {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.container p {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 40px;
+}
+
+/* Products */
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.product {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+.product:hover {transform: translateY(-5px);}
+.product img {
+  width: 100%; height: 250px; object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+.product h4 {margin: 10px 0; font-size: 16px;}
+.product p {color: #666; margin-bottom: 10px;}
+.product pre {color: #444; font-size: 14px; text-align: left;}
+.product button {
+  background: #ff6ec7; color: #fff; border: none;
+  padding: 10px 20px; border-radius: 50px;
+  cursor: pointer; font-weight: bold;
+  transition: 0.3s;
+}
+.product button:hover {background: #e60073;}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Hair Removal Store</h1>
+  <p>Find your perfect from our latest collection</p>
+
+  <div class="products">
+    <div class="product">
+      <img src="{{ url_for('static', filename='hair1.png') }}" alt="hairremoval">
+      <p>Mini Hair Removal</p>
+      <h4>Braun Face Mini Hair Remover Electric for Women FS1000</h4>
+      <pre>                MRP:₹1869
+                inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='hair2.png') }}" alt="hairremoval">
+      <p>Venus Hair Removal</p>
+      <h4>Gillette Venus Comfortglide Hair Removal Razor for Women with Avocado Oils & Freesia Scent 1 Pc</h4>
+      <pre>                 MRP:₹349
+               inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='hair3.png') }}" alt="hairremoval">
+      <p>Sanfe Hair Removal</p>
+      <h4>Sanfe Eyebrow Touch Up Hair Removing Face Razor For Women - Pack of 3 Instant & Painless(3 Pcs)</h4>
+      <pre>                 MRP:₹90
+              inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='hair4.png') }}" alt="hairremoval">
+      <p>Braun Hair Removal</p>
+      <h4>Braun Laser Hair Removal at Home, Long Lasting Smooth Skin for Women, IPL 5152(1264 g)</h4>
+      <pre>               MRP:₹29749
+              inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='hair5.png') }}" alt="hairremoval">
+      <p>Venus Hair Removal</p>
+      <h4>Gillette Venus Comfortglide Razor Blades - 2 Pieces</h4>
+      <pre>              MRP:₹475
+           inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='hair6.png') }}" alt="hairremoval">
+      <p>Rica Wax</p>
+      <h4>Rica Brazilian Stripless Wax For Sensitive Skin With Glyceryl Rosinate & Natural Beeswax(800gm)</h4>
+      <pre>             MRP:₹1330
+             inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Manage Products{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h1 class="mb-4">Manage Products</h1>
+
+  <div class="row bg-light p-3 rounded mb-4 shadow-sm">
+    <div class="col-md-12">
+      <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label fw-bold">Filter by Brand:</label>
+          <select name="brand" class="form-select" onchange="this.form.submit()">
+            <option value="">All Brands</option>
+            {% for b in brands %}
+              <option value="{{ b }}" {% if selected_brand == b %}selected{% endif %}>{{ b }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-bold">Filter by Category:</label>
+          <select name="category" class="form-select" onchange="this.form.submit()">
+            <option value="">All Categories</option>
+            {% for c in categories %}
+              <option value="{{ c }}" {% if selected_category == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <a href="{{ url_for('manage_products') }}" class="btn btn-secondary w-100">Clear Filters</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Brand</th>
+          <th>Category</th> <th>Subcategory</th> <th style="width: 150px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+        <tr>
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>₹{{ "%.2f"|format(product.price) }}</td>
+          <td><span class="badge bg-light text-dark border">{{ product.brand }}</span></td>
+          <td><span class="badge bg-info text-dark">{{ product.category }}</span></td> <td><span class="badge bg-secondary">{{ product.subcategory }}</span></td> <td>
+            <div class="d-flex gap-2">
+              <a href="{{ url_for('update_product', product_id=product.id) }}" class="btn btn-primary btn-sm">Update</a>
+              <form action="{{ url_for('delete_product', product_id=product.id) }}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

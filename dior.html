@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}DIOR Products • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Page-specific CSS for Dior Products */
+.center-text {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 20px;
+}
+
+.product {
+  background: #fff;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.product:hover { transform: translateY(-5px); }
+
+.product img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.product h3 { margin: 15px 0 10px; font-size: 18px; color: #333; }
+.product p { font-size: 14px; color: #666; }
+
+.product button {
+  margin-top: 10px;
+  background: linear-gradient(90deg, #ff6ec7, #6e8efb);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="center-text">Buy DIOR Products Online</div>
+<img src="{{ url_for('static', filename='diorrr.PNG') }}" height="400" width="900">
+
+<div class="products">
+  <!-- Product 1 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='diornigcrem.png') }}" alt="Dior Night Cream">
+    <p>DIOR Night Cream</p>
+    <h4>DIOR Capture Totale Intensive Restorative Night Creme For Face And Neck (60ml)</h4>
+    <pre>MRP:₹19200
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='diorserum.png') }}" alt="Dior Serum">
+    <p>Dior Le Serum</p>
+    <h4>DIOR Capture Totale Age-Defying Le Serum (50ml)</h4>
+    <pre>MRP:₹15500
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='diorfoun.png') }}" alt="Dior Foundation">
+    <p>Dior Foundation</p>
+    <h4>DIOR Forever Skin Glow 24h Hydrating Radiant Foundation - 2 Neutral (30ml)</h4>
+    <pre>MRP:₹6300
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='dioreye.png') }}" alt="Dior Eyeshadow">
+    <p>Dior Eyeshadow</p>
+    <h4>DIOR DIORshow 5 Couleurs Eyeshadows Palette - 743 Rose Tulle (7 g)</h4>
+    <pre>MRP:₹7200
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='diormascara.png') }}" alt="Dior Mascara">
+    <p>Dior Mascara</p>
+    <h4>Dior Diorshow Pump N Volume Mascara (6 g)</h4>
+    <pre>MRP:₹4200
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='diorcuspow.png') }}" alt="Dior Cushion Powder">
+    <p>Dior Cushion Powder</p>
+    <h4>DIOR Forever Cushion Powder - 010 Fair (10gm)</h4>
+    <pre>MRP:₹7700
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 7 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='dioreyeliner.png') }}" alt="Dior Eyeliner">
+    <p>Dior Eyeliner</p>
+    <h4>DIOR DIORshow On Stage Crayon Waterproof Kohl Eyeliner Pencil - 594 Brown (1.2 g)</h4>
+    <pre>MRP:₹3400
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 8 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='diorlip.png') }}" alt="Dior Lipstick">
+    <p>Dior Lipstick</p>
+    <h4>DIOR Addict Lipstick - 667 - Diormania (3.2g)</h4>
+    <pre>MRP:₹4700
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 9 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='diorperfume.png') }}" alt="Dior Perfume">
+    <p>Dior Perfume</p>
+    <h4>DIOR Miss Dior Eau De Parfum (100ml)</h4>
+    <pre>MRP:₹16800
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 10 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='diorwrinkle.png') }}" alt="Dior Wrinkle Corrector">
+    <p>Dior Wrinkle Corrector</p>
+    <h4>DIOR Capture Totale Hyalushot Wrinkle Corrector (32g)</h4>
+    <pre>MRP:₹8400
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+</div>
+{% endblock %}

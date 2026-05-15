@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}SUGAR Products - Aurikaa{% endblock %}
+
+{% block extra_css %}
+  <style>
+    /* Center Sentence */
+    .center-text {
+      text-align: center;
+      margin: 30px 0;
+      font-size: 26px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Products Grid */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 per row */
+      gap: 25px;
+      padding: 20px;
+    }
+
+    .product {
+      background: #fff;
+      padding: 15px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .product h4 {
+      margin: 10px 0 5px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .product p {
+      font-size: 14px;
+      color: #666;
+      margin: 5px 0;
+    }
+
+    .product pre {
+      font-size: 14px;
+      color: #444;
+      margin: 5px 0;
+    }
+
+    .product button {
+      margin-top: 10px;
+      background: linear-gradient(90deg, #ff6ec7, #6e8efb);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .product button:hover {
+      background: #e60073;
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <!-- Center Sentence -->
+  <div class="center-text">Buy SUGAR Products Online</div>
+
+  <!-- Hero Image -->
+  <div style="text-align:center;">
+    <img src="{{ url_for('static', filename='sugarrrr.PNG')}}" height="400" width="1200" alt="SUGAR Banner">
+  </div>
+
+  <!-- Products Section -->
+  <div class="products">
+    <!-- Product 1 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='sugarlip.png')}}" alt="Sugar Lipstick">
+      <p>Sugar Lipstick</p>
+      <h4>SUGAR Glide Peptide Serum Lipstick with Vitamin E |1 Swipe Full Coverage - 02 Positano Peach(4.2g)</h4>
+      <pre>MRP:₹499
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='sugarmakkit.png')}}" alt="Sugar Makeup kit">
+      <p>Sugar Makeup kit</p>
+      <h4>SUGAR Complete Makeup Kit - Medium(8 Pcs)</h4>
+      <pre>MRP:₹5927
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='sugarfound.png')}}" alt="Sugar foundation">
+      <p>Sugar Foundation</p>
+      <h4>SUGAR Ace Of Face Dewy Foundation - 07 Vanilla Latte(30ml)</h4>
+      <pre>MRP:₹799
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='sugarkajal.png')}}" alt="Sugar kajal">
+      <p>Sugar Kajal</p>
+      <h4>SUGAR Kohl Of Honour Intense Kajal |Upto 12 Hrs |Smudge Proof & Waterproof Kajal- 01 Black Out(0.3g)</h4>
+      <pre>MRP:₹249
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='sugareye.png')}}" alt="Sugar Eyeshadow">
+      <p>Sugar Eyeshadow</p>
+      <h4>SUGAR Blend The Rules Eyeshadow Palette - 08 Reflection(10.4 g)</h4>
+      <pre>MRP:₹1249
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='sugarblush.png')}}" alt="Sugar Blush">
+      <p>Sugar Blush</p>
+      <h4>SUGAR Cloud Nine Niacinamide Glow Blush - 01 Bare Magic(7.6ml)</h4>
+      <pre>MRP:₹599
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 7 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='sugarcompact.png')}}" alt="Sugar Compact Powder">
+      <p>Sugar Compact Powder</p>
+      <h4>SUGAR Dream Cover SPF15 Mattifying Compact - 10 Latte(6g)</h4>
+      <pre>MRP:₹549
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 8 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='sugarnail.png')}}" alt="Sugar Nailpaints">
+      <p>Sugar Nailpaints</p>
+      <h4>SUGAR Tip Tac Toe Nail Lacquer Classic - 32 Berry Burst(9ml)</h4>
+      <pre>MRP:₹199
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 9 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='sugareyelinear.png')}}" alt="Sugar Eyeliner">
+      <p>Sugar Eyeliner</p>
+      <h4>SUGAR Maximeyes Drama Magnetic Eyelashes & Eyeliner - 02 Exceptional(3ml)</h4>
+      <pre>MRP:₹699
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 10 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='sugarsun.png')}}" alt="Sugar Sunscreen">
+      <p>Sugar Sunscreen</p>
+      <h4>SUGAR Tan Ban 4% Niacinamide Sunscreen Light Gel SPF 50+ PA++++(50ml)</h4>
+      <pre>MRP:₹499
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+  </div>
+{% endblock %}

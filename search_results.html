@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results - {{ query }}{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 120px; padding: 0 20px 80px; font-family: 'Poppins', sans-serif;">
+    
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h1 style="color: #333; font-weight: 700;">Search Results</h1>
+        <p style="color: #888; font-size: 18px;">Showing results for <span style="color: #ff4081; font-weight: 600; border-bottom: 2px solid #ff4081;">"{{ query }}"</span></p>
+    </div>
+
+    {% if products %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px;">
+            {% for product in products %}
+            <div class="product-card" style="background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid #eee; box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: 0.3s; display: flex; flex-direction: column; position: relative;">
+                
+                <div style="padding: 20px; height: 220px; display: flex; align-items: center; justify-content: center; background: #fff;">
+                    <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+
+                <div style="padding: 20px; background: #fafafa; flex-grow: 1; border-top: 1px solid #f0f0f0;">
+                    <span style="font-size: 12px; color: #ff6ec7; font-weight: 600; text-transform: uppercase;">{{ product.brand if product.brand else 'Aurikaa Special' }}</span>
+                    <h3 style="font-size: 16px; margin: 8px 0; color: #333; height: 45px; overflow: hidden; line-height: 1.4;">
+                        {{ product.name }}
+                    </h3>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                        <div>
+                            <span style="font-size: 20px; font-weight: 700; color: #333;">₹{{ product.price }}</span>
+                        </div>
+                        
+                        <a href="{{ url_for('add_to_cart', product_id=product.id) }}" 
+                           style="background: linear-gradient(90deg, #ff6ec7, #ff4081); color: white; text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 10px rgba(255, 64, 129, 0.3); transition: 0.3s;">
+                           Add to Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 100px 20px; background: white; border-radius: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+            <div style="font-size: 80px; margin-bottom: 20px;">🕵️‍♀️</div>
+            <h2 style="color: #333;">Oops! No products found.</h2>
+            <p style="color: #888; margin-bottom: 30px;">We couldn't find anything matching your search. Try checking your spelling or using more general terms.</p>
+            <a href="{{ url_for('product') }}" style="background: #6e8efb; color: white; text-decoration: none; padding: 12px 30px; border-radius: 50px; font-weight: 600; display: inline-block;">
+                Back to All Products
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+
+<style>
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+    .product-card a:hover {
+        transform: scale(1.05);
+        filter: brightness(1.1);
+    }
+</style>
+{% endblock %}

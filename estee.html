@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Estee Lauder Products • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Page-specific CSS for Estee Lauder Products */
+.center-text {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 20px;
+}
+
+.product {
+  background: #fff;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.product:hover { transform: translateY(-5px); }
+
+.product img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.product h3 { margin: 15px 0 10px; font-size: 18px; color: #333; }
+.product p { font-size: 14px; color: #666; }
+
+.product button {
+  margin-top: 10px;
+  background: linear-gradient(90deg, #ff6ec7, #6e8efb);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="center-text">Buy Estee Lauder Products Online</div>
+<img src="{{ url_for('static', filename='esteee.png') }}" height="400" width="900">
+
+<div class="products">
+  <!-- Product 1 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='esteemoisturiser.png') }}" alt="Estee Moisturiser">
+    <p>Estee Moisturiser</p>
+    <h4>Estee Lauder Revitalizing Supreme+ Youth Power Creme Moisturizer with Hyaluronic Acid & Caffeine (75ml)</h4>
+    <pre>MRP:₹11700
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='esteelip.png') }}" alt="Estee Lipstick">
+    <p>Estee Lipstick</p>
+    <h4>Estee Lauder The Wedding Party Red Lipstick - Scarlet Kiss (4g)</h4>
+    <pre>MRP:₹1500
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='esteesun.png') }}" alt="Estee SunScreen">
+    <p>Estee SunScreen</p>
+    <h4>Estee Lauder Sunscreen - Perfectionist Pro Multi-Defense with SPF 50 & Antioxidants (30ml)</h4>
+    <pre>MRP:₹3900
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='estee brightcream.png') }}" alt="Estee Brightening Cream">
+    <p>Estee Brightening Cream</p>
+    <h4>Estee Lauder Perfectionist Pro Rapid Brightening Treatment (50ml)</h4>
+    <pre>MRP:₹14400
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='Esteeperfume.png') }}" alt="Estee Perfume">
+    <p>Estee Perfume</p>
+    <h4>Estee Lauder Beautiful Belle Eau De Parfum (50ml)</h4>
+    <pre>MRP:₹10000
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='esteekajal.png') }}" alt="Estee Kajal">
+    <p>Estee Kajal</p>
+    <h4>Estee Lauder Little Black Liner - ONYX (0.9g)</h4>
+    <pre>MRP:₹2950
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 7 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='esteeclenser.png') }}" alt="Estee Cleanser">
+    <p>Estee Cleanser</p>
+    <h4>Estee Lauder Re-Nutriv Rich Foam Cleanser (125ml)</h4>
+    <pre>MRP:₹11990
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 8 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='esteecompact.png') }}" alt="Estee Compact">
+    <p>Estee Compact</p>
+    <h4>Estee Lauder Double Wear Stay-In-Place Matte Powder-5W2 Rich Caramel (12g)</h4>
+    <pre>MRP:₹4800
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 9 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='esteelose.png') }}" alt="Estee Loose Powder">
+    <p>Estee Loose Powder</p>
+    <h4>Estee Lauder Double Wear Sheer Flattery Loose Powder - Medium Soft Glow (9 g)</h4>
+    <pre>MRP:₹4400
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 10 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='esteeeyeshado.png') }}" alt="Estee Eyeshadow">
+    <p>Estee Eyeshadow</p>
+    <h4>Estee Lauder Pure Color Envy- Luxe Eyeshadow Quad - Wild Earth</h4>
+    <pre>MRP:₹6000
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+</div>
+{% endblock %}

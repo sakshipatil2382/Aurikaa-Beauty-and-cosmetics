@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Straightener Store • Aurikaa{% endblock %}
+
+{% block extra_css %}
+  <style>
+    /* Products Grid */
+    .container {
+      max-width: 1200px;
+      margin: 100px auto 50px;
+      padding: 20px;
+      text-align: center;
+    }
+    .container h1 {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .container pre {
+      font-size: 18px;
+      color: #444;
+      margin-bottom: 40px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .product {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      text-align: center;
+    }
+    .product:hover { transform: translateY(-5px); }
+    .product img {
+      width: 100%; height: 250px; object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+    .product h4 { margin: 10px 0; font-size: 18px; }
+    .product p { color: #666; margin-bottom: 10px; }
+    .product pre { color: #444; font-size: 14px; text-align: left; }
+    .product button {
+      background: #ff6ec7; color: #fff; border: none;
+      padding: 10px 20px; border-radius: 50px;
+      cursor: pointer; font-weight: bold;
+      transition: 0.3s;
+    }
+    .product button:hover { background: #e60073; }
+  </style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Straightener Store</h1>
+  <p>Find your perfect straightener from our latest collection</p>
+
+  <div class="products">
+    <div class="product">
+      <img src="{{ url_for('static', filename='strait1.png')}}" alt="straitner">
+      <p>Straightener</p>
+      <h4>Ikonic Professional Pro Titanium Shine 3.0</h4>
+      <pre>MRP: ₹6120
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='strait2.png')}}" alt="straitner">
+      <p>Hair Styler</p>
+      <h4>GHD Chronos Styler Black Hair Straightener(1 pc)</h4>
+      <pre>MRP: ₹3400
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='strait.png')}}" alt="straitner">
+      <p>Hair Straightener</p>
+      <h4>AGARO 4-in-1 Hair Straightener & Styler | Wavy, Crimper, Curler, Keratin Ceramic Plates(437 g)</h4>
+      <pre>MRP: ₹1357
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='strait3.png')}}" alt="straitner">
+      <p>Philips Hair Straightener</p>
+      <h4>Philips BHS336/00 Kerashine Titanium Straightener(400 g)</h4>
+      <pre>MRP: ₹2516
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='strait4.png')}}" alt="straitner">
+      <p>Dyson Hair Straightener</p>
+      <h4>Dyson Airstrait Red Velvet & Gold Hair Straightener(2pcs)</h4>
+      <pre>MRP: ₹29835
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='strait5.png')}}" alt="straitner">
+      <p>Straightener Brush</p>
+      <h4>Philips Heated Straightening Brush (BHH880/10)</h4>
+      <pre>MRP: ₹3390
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

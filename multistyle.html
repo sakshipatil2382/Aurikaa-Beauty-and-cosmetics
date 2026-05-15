@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Multistyler Store - Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+.center-text {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 per row */
+  gap: 30px;
+  padding: 20px;
+}
+
+.product {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+
+.product:hover { transform: translateY(-5px); }
+
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.product h4 { margin: 10px 0; font-size: 16px; line-height: 1.4; }
+.product p { color: #666; margin-bottom: 8px; font-weight: 500; }
+.product pre { color: #444; font-size: 14px; text-align: left; }
+
+.product button {
+  background: #ff6ec7;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;   /* smaller width */
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.product button:hover { background: #e60073; }
+
+/* Responsive */
+@media (max-width: 992px) {
+  .products { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .products { grid-template-columns: 1fr; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="center-text">The Multistyler Store</div>
+<p style="text-align:center; color:#555; margin-bottom:20px;">
+  Find your perfect product from our latest collection
+</p>
+
+<div class="products">
+  <!-- Product 1 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='multi1.png')}}" alt="Multistyler">
+    <p>Ktein</p>
+    <h4>Ktein 5 In 1 Hot Air Hair Styler (Mix Colour) (1 pc)</h4>
+    <pre>            MRP: ₹1979
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='multi2.png')}}" alt="Multistyler">
+    <p>Protouch</p>
+    <h4>Protouch Airshot All in 1 Hair Multi Styler for Curl, Smooth, Dry, Blow & Volume (1 pc)</h4>
+    <pre>            MRP: ₹18000
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='multi3.png')}}" alt="AGARO Hair Styler">
+    <p>AGARO</p>
+    <h4>AGARO Imperial 6-in-1 Hair Styler, 1200W High-Speed Ionic Dryer Brush, Detachable Tools (800 g)</h4>
+    <pre>           MRP: ₹12000
+          inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='multi4.png')}}" alt="VEGA Styling">
+    <p>VEGA</p>
+    <h4>VEGA VHSS-03 Miss Versatile Styling Kit</h4>
+    <pre>              MRP: ₹3499
+          inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='multi5.png')}}" alt="Tash Hair Styler">
+    <p>Tash</p>
+    <h4>Tash Hair Airstyler 5-in-1 Blow Brush Volumizer, Dryer, Straightener Brush, Diffuser & Concentrator (1 pc)</h4>
+    <pre>                MRP: ₹3599
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='multi6.png')}}" alt="UrbanYog Multi Styler">
+    <p>UrbanYog</p>
+    <h4>UrbanYog MakeMeeBold 7-In-1 Multi Air Styler (1 pc)</h4>
+    <pre>              MRP: ₹10000
+         inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+</div>
+{% endblock %}

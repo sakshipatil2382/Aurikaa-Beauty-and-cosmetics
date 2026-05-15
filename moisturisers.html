@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Moisturisers | Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Center Text */
+.center-text {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Products Grid */
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 20px;
+}
+.product {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+.product:hover { transform: translateY(-5px); }
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+.product h4 { margin: 10px 0; font-size: 18px; }
+.product p { color: #666; margin-bottom: 10px; }
+.product pre { color: #444; font-size: 14px; text-align: left; }
+.product button {
+  background: #ff6ec7; color: #fff; border: none;
+  padding: 10px 20px; border-radius: 50px;
+  cursor: pointer; font-weight: bold;
+  transition: 0.3s;
+}
+.product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="center-text">Find Your Perfect Moisturiser From Our Latest Collection</div>
+
+<div class="products">
+  <!-- Product 1 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='moi1.png') }}" alt="Dot & Key Moisturiser">
+    <p>Dot & Key Moisturiser</p>
+    <h4>Dot & Key Vitamin C + E Super Bright Face Moisturizer For Glowing Skin, Fades Dark Spots (60ml)</h4>
+    <pre>             MRP:₹426
+             inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='moi2.png') }}" alt="Cetaphil Moisturiser">
+    <p>Cetaphil Moisturiser</p>
+    <h4>Cetaphil Moisturising Lotion For Dry To Normal Sensitive Skin - Dermatologist Recommended (100ml)</h4>
+    <pre>             MRP:₹546
+            inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='moi3.png') }}" alt="CeraVe Moisturiser">
+    <p>CeraVe Moisturiser Cream</p>
+    <h4>CeraVe Moisturizer Cream For Dry Skin With Ceramides, Niacinamide & Hyaluronic Acid For Barrier Repair (50ml)</h4>
+    <pre>            MRP:₹378
+           inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='moi4.png') }}" alt="Lakme Moisturiser">
+    <p>Lakme Moisturiser</p>
+    <h4>Lakme Peach Pro Ceramide Moisturizer, For Dry Skin, Normal Skin & Sensitive Skin (300g)</h4>
+    <pre>             MRP:₹585
+              inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='moi5.png') }}" alt="Loreal Moisturiser">
+    <p>Loreal Paris Moisturiser</p>
+    <h4>Loreal Paris Revitalift Hyaluronic Acid Line Filling Water Cream With Ceramides For Hydration & Barrier Repair (50ml)</h4>
+    <pre>          MRP:₹799
+          inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='moi6.png') }}" alt="Clinique Moisturiser">
+    <p>Clinique Moisture</p>
+    <h4>Clinique Moisture Surge 100h Auto-replenishing Hydrator (Moisturizer) (30ml)</h4>
+    <pre>            MRP:₹2250
+            inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+</div>
+{% endblock %}

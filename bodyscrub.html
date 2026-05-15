@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Body Scrub • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 100px auto 50px;
+    padding: 20px;
+    text-align: center;
+  }
+  .container h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .container p {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 40px;
+  }
+
+  /* Products Grid */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+  .product {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    text-align: center;
+  }
+  .product:hover {transform: translateY(-5px);}
+  .product img {
+    width: 100%; height: 250px; object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+  }
+  .product h4 {margin: 10px 0; font-size: 14px;}
+  .product p {color: #666; margin-bottom: 10px;}
+  .product pre {color: #444; font-size: 14px; text-align: left;}
+  .product button {
+    background: #ff6ec7; color: #fff; border: none;
+    padding: 10px 20px; border-radius: 50px;
+    cursor: pointer; font-weight: bold;
+    transition: 0.3s;
+  }
+  .product button:hover {background: #e60073;}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Body Scrub Store</h1>
+  <p>Find your perfect scrub from our latest collection</p>
+
+  <div class="products">
+    <div class="product">
+      <img src="{{ url_for('static', filename='scrub1.png')}}" alt="MCaffeine Body Scrub">
+      <p>MCaffeine Body Scrub</p>
+      <h4>MCaffeine Exfoliating Coffee Body Scrub For Tan Removal Normal To Oily Skin(100g)</h4>
+      <pre>             MRP: ₹395
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='scrub2.png')}}" alt="Chemist at Play Body Scrub">
+      <p>Chemist at Play Body Scrub</p>
+      <h4>Chemist at Play Exfoliating Natural AHAs Body Scrub For Removing Tan & Dead Skin Cells-Coffee Body Scrubs(75g)</h4>
+      <pre>            MRP: ₹299
+             inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='scrub3.png')}}" alt="Mcaffeine Brightening Body Scrub">
+      <p>Mcaffeine Brightening Body Scrub</p>
+      <h4>Mcaffeine Brightening Raspberry Rush Body Scrub Removes Tan & Brightens Skin(175g)</h4>
+      <pre>         MRP: ₹382
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='scrub4.png')}}" alt="Bodywise Body Scrub">
+      <p>Bodywise Body Scrub</p>
+      <h4>Be Bodywise 10% AHA Lactic Acid Body Scrub(200g)</h4>
+      <pre>             MRP: ₹349
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='scrub5.png')}}" alt="Pina Colada Body Scrub">
+      <p>Pina Colada Body Scrub</p>
+      <h4>Wild Oak Pina Colada Shea Butter Sugar Body Scrub(300g)</h4>
+      <pre>          MRP: ₹552
+             inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='scrub6.png')}}" alt="Plix Body Scrub">
+      <p>Plix Body Scrub</p>
+      <h4>Plix Peaches & Lemon Detan Bump Eraser Scrub(200g)</h4>
+      <pre>          MRP: ₹429
+             inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

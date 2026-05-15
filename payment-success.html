@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5 text-center">
+    <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <h1 style="color: #2ecc71;">✔️ Order Successful!</h1>
+        <p>Order ID: <strong>#{{ order_id }}</strong></p>
+        
+        <table class="table mt-4">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>{{ item.name }}</td> <!-- FIX: item.name -->
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ item.price * item.quantity }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h3>Grand Total: ₹{{ total_amount }}</h3>
+        <a href="{{ url_for('home') }}" class="btn btn-dark mt-3">Continue Shopping</a>
+    </div>
+</div>
+{% endblock %}

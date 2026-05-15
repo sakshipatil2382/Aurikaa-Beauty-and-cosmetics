@@ -1,0 +1,505 @@
+{% extends "base.html" %}
+{% block title %}Cart • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ffedf0,#e0f7fa);
+    padding:20px;
+}
+
+.page-content{
+    margin-top:40px;
+}
+
+h1{
+    text-align:center;
+    color:#ff4081;
+    margin-bottom:20px;
+    font-weight:700;
+}
+
+.cart-container{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1.3fr 0.7fr;
+    gap:25px;
+}
+
+.cart-table,
+.form-container{
+    background:#fff;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,
+td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid #eee;
+}
+
+th{
+    background:#ff80ab;
+    color:#fff;
+    border-radius:8px;
+    font-weight:500;
+}
+
+.cart-img{
+    width:60px;
+    height:60px;
+    object-fit:contain;
+    margin-right:15px;
+    vertical-align:middle;
+    border-radius:10px;
+    background:#f9f9f9;
+}
+
+/* QUANTITY */
+
+.quantity-controls{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#fef1f5;
+    padding:8px 12px;
+    border-radius:20px;
+    width:fit-content;
+}
+
+.quantity-btn{
+    background:#ff4081;
+    color:white;
+    border:none;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.quantity-btn:hover{
+    transform:scale(1.1);
+}
+
+.quantity-input{
+    width:50px;
+    height:35px;
+    text-align:center;
+    border:none;
+    background:white;
+    font-weight:bold;
+    color:black;
+    font-size:18px;
+    border-radius:8px;
+    outline:none;
+}
+
+.quantity-input::-webkit-inner-spin-button,
+.quantity-input::-webkit-outer-spin-button{
+    -webkit-appearance:none;
+    margin:0;
+}
+
+/* DELETE */
+
+.delete-btn{
+    color:#ff4d4d;
+    text-decoration:none;
+    font-size:1.3rem;
+    transition:0.3s;
+    border:none;
+    background:none;
+    cursor:pointer;
+}
+
+.delete-btn:hover{
+    transform:scale(1.2);
+}
+
+/* FORM */
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ddd;
+    box-sizing:border-box;
+}
+
+.order-btn{
+    width:100%;
+    padding:15px;
+    font-size:1.1rem;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#4dd0e1,#ba68c8);
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.order-btn:hover{
+    transform:translateY(-2px);
+}
+
+.total-section{
+    margin-top:20px;
+    text-align:right;
+    font-size:1.5rem;
+    font-weight:700;
+    color:#333;
+    border-top:3px solid #ff80ab;
+    padding-top:15px;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-content">
+
+    <h1>Your Beauty Cart</h1>
+
+    <div class="cart-container">
+
+        <!-- CART -->
+
+        <div class="cart-table">
+
+            <h2>Shopping List</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="cartBody">
+
+                    {% if cart_items %}
+
+                        {% for item in cart_items %}
+
+                        <tr class="cart-row"
+                            data-id="{{ item.id }}"
+                            data-price="{{ item.price }}"
+                            data-stock="{{ item.stock }}">
+
+                            <td>
+
+                                <div style="display:flex; align-items:center;">
+
+                                    <img src="{{ url_for('static', filename=item.image) }}"
+                                         class="cart-img">
+
+                                    <div>
+
+                                        <span style="font-weight:600; display:block;">
+                                            {{ item.name }}
+                                        </span>
+
+                                        <small style="color:#888;">
+                                            Stock: {{ item.stock }}
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+
+                                <div class="quantity-controls">
+
+                                    <button type="button"
+                                            class="quantity-btn decrease">
+                                        −
+                                    </button>
+
+                                    <input type="number"
+                                           class="quantity-input"
+                                           value="{{ item.quantity }}"
+                                           readonly>
+
+                                    <button type="button"
+                                            class="quantity-btn increase">
+                                        +
+                                    </button>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                ₹{{ item.price }}
+                            </td>
+
+                            <td class="subtotal-cell"
+                                style="font-weight:600; color:#ff4081;">
+
+                                ₹{{ (item.price * item.quantity)|round(2) }}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{{ url_for('remove_from_cart', cart_id=item.id) }}"
+                                   class="delete-btn"
+                                   onclick="return confirm('Remove?')">
+
+                                    🗑️
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="5"
+                                style="text-align:center; padding:50px;">
+
+                                Cart is empty!
+
+                                <a href="{{ url_for('home') }}">
+                                    Shop Now
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+            <div class="total-section">
+
+                Grand Total:
+                ₹<span id="cartTotal">{{ grand_total }}</span>
+
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+
+        <div class="form-container">
+
+            <h2>Delivery Details</h2>
+
+            <form id="cartForm"
+                  method="POST"
+                  action="{{ url_for('checkout') }}">
+
+                <input type="text"
+                       name="full_name"
+                       placeholder="Full Name"
+                       required>
+
+                <input type="text"
+                       name="mobile"
+                       placeholder="Mobile Number"
+                       pattern="[6-9][0-9]{9}"
+                       maxlength="10"
+                       oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10);"
+                       required>
+
+                <textarea name="address"
+                          placeholder="Full Address"
+                          rows="3"
+                          required></textarea>
+
+                <input type="text"
+                       name="city"
+                       placeholder="City"
+                       required>
+
+                <input type="text"
+                       name="pincode"
+                       placeholder="Pincode"
+                       required>
+
+                <select name="payment_method" required>
+
+                    <option value="">
+                        Select Payment Method
+                    </option>
+
+                    <option value="Online">
+                        Online Payment
+                    </option>
+
+                    <option value="COD">
+                        Cash on Delivery
+                    </option>
+
+                </select>
+
+                <button type="submit" class="order-btn">
+                    Place Order Now
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const rows = document.querySelectorAll(".cart-row");
+
+    rows.forEach(row => {
+
+        const decreaseBtn = row.querySelector(".decrease");
+        const increaseBtn = row.querySelector(".increase");
+        const qtyInput = row.querySelector(".quantity-input");
+        const subtotalCell = row.querySelector(".subtotal-cell");
+
+        const cartId = row.dataset.id;
+        const price = parseFloat(row.dataset.price);
+        const stock = parseInt(row.dataset.stock);
+
+        // UPDATE SUBTOTAL
+        function updateSubtotal() {
+
+            const qty = parseInt(qtyInput.value);
+
+            const subtotal = (price * qty).toFixed(2);
+
+            subtotalCell.innerText = "₹" + subtotal;
+
+            updateGrandTotal();
+        }
+
+        // UPDATE GRAND TOTAL
+        function updateGrandTotal() {
+
+            let total = 0;
+
+            document.querySelectorAll(".cart-row").forEach(r => {
+
+                const p = parseFloat(r.dataset.price);
+
+                const q = parseInt(
+                    r.querySelector(".quantity-input").value
+                );
+
+                total += p * q;
+
+            });
+
+            document.getElementById("cartTotal").innerText =
+                total.toFixed(2);
+        }
+
+        // UPDATE DATABASE
+        function updateDatabase(quantity) {
+
+            fetch("/update_cart", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    cart_id: cartId,
+                    quantity: quantity
+                })
+
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log("Cart Updated");
+            });
+
+        }
+
+        // INCREASE
+        increaseBtn.addEventListener("click", function () {
+
+            let qty = parseInt(qtyInput.value);
+
+            if (qty < stock) {
+
+                qty++;
+
+                qtyInput.value = qty;
+
+                updateSubtotal();
+
+                updateDatabase(qty);
+            }
+
+        });
+
+        // DECREASE
+        decreaseBtn.addEventListener("click", function () {
+
+            let qty = parseInt(qtyInput.value);
+
+            if (qty > 1) {
+
+                qty--;
+
+                qtyInput.value = qty;
+
+                updateSubtotal();
+
+                updateDatabase(qty);
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

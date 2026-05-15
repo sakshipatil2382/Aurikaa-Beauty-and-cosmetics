@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="background-color: #f3e5f5; min-height: 100vh; padding: 50px 0;">
+    <div style="max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+        
+        <h2 style="text-align: center; color: #6a1b9a; margin-bottom: 10px;">Feedback</h2>
+        <p style="text-align: center; color: #7b1fa2; font-weight: bold; margin-bottom: 25px;">
+            Giving feedback for Order #{{ order_id }}
+        </p>
+
+        <form action="{{ url_for('submit_feedback') }}" method="POST">
+            <input type="hidden" name="order_id_hidden" value="{{ order_id }}">
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #4a148c;">Name</label>
+                <input type="text" name="name" placeholder="Your Name" required 
+                       style="width: 100%; padding: 12px; border: 1px solid #ce93d8; border-radius: 8px; outline: none;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #4a148c;">Email</label>
+                <input type="email" name="email" placeholder="Email" required 
+                       style="width: 100%; padding: 12px; border: 1px solid #ce93d8; border-radius: 8px; outline: none;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #4a148c;">How was your experience?</label>
+                <textarea name="message" rows="4" placeholder="Tell us about product quality or delivery..." required 
+                          style="width: 100%; padding: 12px; border: 1px solid #ce93d8; border-radius: 8px; outline: none; resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" style="width: 100%; background-color: #9c27b0; color: white; padding: 12px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s;">
+                Submit Feedback
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+    button:hover {
+        background-color: #7b1fa2 !important;
+    }
+    input:focus, textarea:focus {
+        border-color: #9c27b0 !important;
+        box-shadow: 0 0 5px rgba(156, 39, 176, 0.2);
+    }
+</style>
+{% endblock %}

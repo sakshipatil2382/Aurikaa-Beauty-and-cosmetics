@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Body Mists Store • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 100px auto 50px;
+    padding: 20px;
+    text-align: center;
+  }
+  .container h1 { font-size: 36px; font-weight: bold; margin-bottom: 10px; }
+  .container p { font-size: 18px; color: #444; margin-bottom: 40px; }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .product {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    text-align: center;
+  }
+  .product:hover { transform: translateY(-5px); }
+  .product img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+  }
+  .product h4 { margin: 10px 0; font-size: 16px; }
+  .product p { color: #666; margin-bottom: 10px; }
+  .product pre { color: #444; font-size: 14px; text-align: left; }
+  .product button {
+    background: #ff6ec7;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  .product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Body Mists Store</h1>
+  <p>Find your perfect from our latest collection</p>
+
+  <div class="products">
+    <!-- Product 1 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='mist1.png')}}" alt="Plum BodyLovin">
+      <p>Plum BodyLovin</p>
+      <h4>Plum BodyLovin' Vanilla Vibes Body Mist For A Long Lasting Vanilla Fragrance(150ml)</h4>
+      <pre>      MRP:₹446 
+        inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='mist2.png')}}" alt="Aqualogica Body Mist">
+      <p>Aqualogica Body Mist</p>
+      <h4>Aqualogica Refresh & Sun Kissed Vanilla Perfume Body Mist(150ml)</h4>
+      <pre>          MRP:₹399 
+        inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='mis3.png')}}" alt="Layer'r Body Mist">
+      <p>Layer'r Body Mist</p>
+      <h4>Layer'r Wottagirl Vanilla Twist Fragrant Body Splash For Her(135ml)</h4>
+      <pre>         MRP:₹215 
+        inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='mist4.png')}}" alt="Bella Vita Body Mist">
+      <p>Bella Vita Body Mist</p>
+      <h4>Bella Vita Date Woman Body Mist(150ml)</h4>
+      <pre>       MRP:₹299 
+        inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='mist5.png')}}" alt="A Thousand Wishes Fine Fragrance Mist">
+      <p>A Thousand Wishes Fine Fragrance Mist</p>
+      <h4>Bath & Body Works A Thousand Wishes Fine Fragrance Mist(236ml)</h4>
+      <pre>     MRP:₹1799 
+        inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='mist6.png')}}" alt="Victoria's Secret Velvet Mist">
+      <p>Victoria's Secret Velvet Mist</p>
+      <h4>Victoria's Secret Velvet Petals Fragrance Mist For Her(250ml)</h4>
+      <pre>     MRP:₹1874 
+        inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

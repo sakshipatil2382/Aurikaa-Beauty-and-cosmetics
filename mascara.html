@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Mascara Collection | Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+.container {
+  max-width: 1200px;
+  margin: 100px auto 50px;
+  padding: 20px;
+  text-align: center;
+}
+.container h1 {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.container p {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 40px;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.product {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+.product:hover { transform: translateY(-5px); }
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+.product h4 { margin: 10px 0; font-size: 18px; }
+.product p { color: #666; margin-bottom: 10px; }
+.product pre { color: #444; font-size: 14px; text-align: left; }
+.product button {
+  background: #ff6ec7;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Mascara Store</h1>
+  <p>Find your perfect mascara from our latest collection</p>
+
+  <div class="products">
+    <!-- Product 1 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='lorealmascara.png')}}" alt="L'Oreal Mascara">
+      <p>loreal mascara</p>
+      <h4>LOreal Paris Voluminous Lash Paradise Mascara - 204 Blackest Black(7.6ml)</h4>
+      <pre>               MRP:₹674
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='maymascara.png')}}" alt="Maybelline Mascara">
+      <p>Maybelline Mascara</p>
+      <h4>Maybelline New York Hypercurl Waterproof Mascara, Smudge & Highly Pigmented Very Black(9.2ml)</h4>
+      <pre>                     MRP:₹429
+              inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='nykmascara.png')}}" alt="Nykaa Mascara">
+      <p>Nykaa Eye Mascara</p>
+      <h4>Nykaa Oh My Brow! Eyebrow Mascara - Sirius Brown(4.2ml)</h4>
+      <pre>                     MRP:₹699
+                 inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='diormascara.png')}}" alt="Dior Mascara">
+      <p>Dior Mascara</p>
+      <h4>Dior Diorshow Pump N Volume Mascara (6 g)</h4>
+      <pre>                 MRP:₹4200
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='hudamascara.png')}}" alt="Huda Beauty Mascara">
+      <p>Huda Beauty Mascara</p>
+      <h4>Huda Beauty 1 Coat WOW! Extra Volumizing and Lifting Mascara(10ml)</h4>
+      <pre>                  MRP:₹2500
+             inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+  
+    <div class="product">
+      <img src="{{ url_for('static', filename='mascara1.png')}}" alt="Faces Mascara">
+      <p>Faces Mascara</p>
+      <h4>Faces Canada Magneteyes Dramatic Volumizing Mascara Intense Black Finish(9.5ml)</h4>
+      <pre>                    MRP:₹299
+                inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

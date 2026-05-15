@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container text-center mt-5">
+    <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: inline-block; max-width: 600px; width: 100%;">
+        
+        <div style="font-size: 60px; color: #28a745; margin-bottom: 20px;">✅</div>
+        
+        <h2 style="color: #0d6efd; font-weight: bold;">Thank you for your order! 🥳</h2>
+        <p style="font-size: 1rem; color: #555;">Your order <strong>#{{ order_id }}</strong> has been placed successfully.</p>
+        <p style="font-weight: bold;">Total Amount: ₹{{ total_price if total_price else "0.00" }}</p>
+
+        <hr>
+
+        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
+            <a href="{{ url_for('home') }}" style="background-color: #008b8b; color: white; padding: 12px 25px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+                Continue Shopping
+            </a>
+
+            <a href="{{ url_for('submit_feedback') }}" style="border: 2px solid #008b8b; color: #008b8b; padding: 12px 25px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+                💬 Give Feedback
+            </a>
+        </div>
+
+        <div class="mt-4">
+            <a href="{{ url_for('orders') }}" style="color: #888; text-decoration: none; font-size: 0.9rem;">View My Orders</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

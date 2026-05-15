@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}Place Order - Aurikaa{% endblock %}
+
+{% block content %}
+<div class="order-form-container">
+    <h2 style="text-align: center; margin-bottom: 20px; color: #333;">Complete Your Order</h2>
+
+    <!-- FORM ACTION: /payment-success कडे डेटा पाठवण्यासाठी -->
+    <form method="POST" action="{{ url_for('payment_success') }}">
+        
+        <div class="form-section">
+            <h3><i class="fas fa-truck"></i> Shipping Details</h3>
+            
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter your full name" required>
+
+            <label>Mobile Number</label>
+            <input type="text" name="mobile" placeholder="Enter 10-digit mobile number" required>
+
+            <label>Complete Address</label>
+            <textarea name="address" rows="3" placeholder="Flat No, Building, Street Name..." required></textarea>
+
+            <div style="display: flex; gap: 15px;">
+                <div style="flex: 1;">
+                    <label>City</label>
+                    <input type="text" name="city" placeholder="City" required>
+                </div>
+                <div style="flex: 1;">
+                    <label>Pincode</label>
+                    <input type="text" name="pincode" placeholder="6-digit Pincode" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section" style="margin-top: 20px;">
+            <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+            <select name="paymentMethod" class="styled-select" required>
+                <option value="" disabled selected>Select Payment Method</option>
+                <option value="COD">Cash on Delivery (COD)</option>
+                <option value="Online">Online Payment (Card/UPI)</option>
+            </select>
+        </div>
+
+        <div class="form-section" style="margin-top: 20px;">
+            <h3><i class="fas fa-shopping-basket"></i> Order Summary</h3>
+            {% if cart_items %}
+            <table class="cart-summary-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>₹{{ item.price }}</td>
+                        <td>₹{{ item.price * item.quantity }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div style="text-align: right; margin-top: 15px; font-size: 1.2rem; font-weight: bold;">
+                Total Amount: ₹{{ grand_total }}
+            </div>
+            {% else %}
+                <p>Your cart is empty. <a href="{{ url_for('home') }}">Shop now</a></p>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="place-order-btn">
+            Proceed to Confirm Order
+        </button>
+    </form>
+</div>
+
+<style>
+    .order-form-container {
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .form-section {
+        background: #fdfdfd;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #eee;
+    }
+
+    .form-section h3 {
+        margin-top: 0;
+        color: #008b8b;
+        font-size: 1.2rem;
+        border-bottom: 2px solid #008b8b;
+        padding-bottom: 5px;
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    input, textarea, .styled-select {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-sizing: border-box; /* Padding मुळे विड्थ वाढू नये म्हणून */
+    }
+
+    .cart-summary-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .cart-summary-table th, .cart-summary-table td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+    }
+
+    .cart-summary-table th {
+        background: #f8f8f8;
+        font-size: 0.9rem;
+    }
+
+    .place-order-btn {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #008b8b, #00ced1);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 25px;
+        transition: transform 0.2s;
+    }
+
+    .place-order-btn:hover {
+        transform: scale(1.02);
+        box-shadow: 0 4px 15px rgba(0, 139, 139, 0.3);
+    }
+</style>
+{% endblock %}

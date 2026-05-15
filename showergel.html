@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Shower Gel Store • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Page Content */
+  .container {
+    max-width: 1200px;
+    margin: 100px auto 50px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .container h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .container pre {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 40px;
+  }
+
+  /* Products Grid */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .product {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    text-align: center;
+  }
+
+  .product:hover { transform: translateY(-5px); }
+
+  .product img {
+    width: 100%; height: 250px; object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+  }
+
+  .product h4 { margin: 10px 0; font-size: 18px; }
+  .product p { color: #666; margin-bottom: 10px; }
+  .product pre { color: #444; font-size: 14px; text-align: left; }
+
+  .product button {
+    background: #ff6ec7; color: #fff; border: none;
+    padding: 10px 20px; border-radius: 50px;
+    cursor: pointer; font-weight: bold;
+    transition: 0.3s;
+  }
+  .product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Shower Gel Store</h1>
+  <p>Find your perfect shower gel from our latest collection</p>
+
+  <div class="products">
+    <div class="product">
+      <img src="{{ url_for('static', filename='shower1.png')}}" alt="shower gel">
+      <p>Shower Gel Nykaa</p>
+      <h4>shower gel by nykaa cosmetics 10g </h4>
+      <pre>                 MRP: ₹299
+              inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='shower2.png')}}" alt="Body Wash">
+      <p>Dove Body Wash</p>
+      <h4>Dove Glow Recharge Exfoliating Serum Body Wash (300ml)</h4>
+      <pre>             MRP: ₹476
+               inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='shower3.png')}}" alt="Body Wash">
+      <p>mCaffeine Body Wash</p>
+      <h4>mCaffeine 1% Glycolic Acid Detan Body Wash (300ml)</h4>
+      <pre>            MRP: ₹382
+           inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='shower4.png')}}" alt="Body Wash">
+      <p>Be Bodywise Shower Gel</p>
+      <h4>Be Bodywise 1% Salicylic Acid Exfoliating Shower Gel (375ml)</h4>
+      <pre>           MRP: ₹449
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='shower5.png')}}" alt="Body Wash">
+      <p>Foxtale Body Wash</p>
+      <h4>Brightening Body Wash with Glycolic Acid & Niacinamide (250ml)</h4>
+      <pre>          MRP: ₹319
+           inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="{{ url_for('static', filename='shower6.png')}}" alt="Body Wash">
+      <p>Plum BodyLovin Body Wash</p>
+      <h4>Plum BodyLovin Vanilla Vibes Body Wash (240ml)</h4>
+      <pre>           MRP: ₹326
+            inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

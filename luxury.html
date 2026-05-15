@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Luxury Fragrances | Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 100px auto 50px;
+    padding: 20px;
+    text-align: center;
+  }
+  .container h1 { font-size: 36px; font-weight: bold; margin-bottom: 10px; }
+  .container p { font-size: 18px; color: #444; margin-bottom: 40px; }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .product {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    text-align: center;
+  }
+  .product:hover { transform: translateY(-5px); }
+  .product img { width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 15px; }
+  .product h4 { margin: 10px 0; font-size: 16px; }
+  .product p { color: #666; margin-bottom: 10px; }
+  .product pre { color: #444; font-size: 14px; text-align: left; }
+  .product button {
+    background: #ff6ec7;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  .product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Luxury Fragrances Store</h1>
+  <p>Find your perfect fragrance from our latest collection</p>
+
+  <div class="products">
+    <!-- Product 1 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='luxe1.png')}}" alt="Luxe1">
+      <p>Acqua Di Gio Perfume</p>
+      <h4>Giorgio Armani Acqua Di Gio EAU De Parfum(75ml)</h4>
+      <pre>         MRP:₹7020
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='luxe2.png')}}" alt="Luxe2">
+      <p>PRADA Parfum</p>
+      <h4>PRADA Paradoxe Eau De Parfum(90ml)</h4>
+      <pre>            MRP:₹12420
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='luxe3.png')}}" alt="Luxe3">
+      <p>Kayali Parfum</p>
+      <h4>Kayali Lovefest Burning Cherry 48 Eau De Parfum(100ml)</h4>
+      <pre>               MRP:₹10215
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='luxe4.png')}}" alt="Luxe4">
+      <p>Valentino Parfum</p>
+      <h4>Valentino Born In Roma Donna Eau De Parfum(100ml)</h4>
+      <pre>           MRP:₹11475
+           inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='luxe5.png')}}" alt="Luxe5">
+      <p>GUESS Parfum</p>
+      <h4>GUESS Dare Eau De Toilette(100ml)</h4>
+      <pre>          MRP:₹5900
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='luxe6.png')}}" alt="Luxe6">
+      <p>Good Girl Parfum</p>
+      <h4>Carolina Herrera Good Girl Eau De Parfum(80ml)</h4>
+      <pre>              MRP:₹8874
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Best Selling Combos • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 100px auto 50px;
+    padding: 20px;
+    text-align: center;
+  }
+  .container h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .container p {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 40px;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .product {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    text-align: center;
+  }
+  .product:hover { transform: translateY(-5px); }
+  .product img {
+    width: 100%; height: 250px; object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+  }
+  .product h4 { margin: 10px 0; font-size: 16px; }
+  .product p { color: #666; margin-bottom: 10px; }
+  .product pre { color: #444; font-size: 14px; text-align: left; }
+  .product button {
+    background: #ff6ec7; color: #fff; border: none;
+    padding: 10px 20px; border-radius: 50px;
+    cursor: pointer; font-weight: bold;
+    transition: 0.3s;
+  }
+  .product button:hover { background: #e60073; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h1>The Best Selling Combos Store</h1>
+  <p>Find your perfect from our latest collection</p>
+
+  <!-- Products -->
+  <div class="products">
+
+    <!-- Product 1 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='best1.png')}}" alt="best Selling">
+      <p>nykaa bodywash best Selling</p>
+      <h4>Nykaa Wanderlust Bestseller Body Wash Combo - Dreaming Of Paris & French Lavender (Pack of 2)(2 Pcs)</h4>
+      <pre>               MRP: ₹479
+           inclusive of all taxes</pre>
+      <button class="add-to-cart" data-name="Nykaa Wanderlust Bestseller Body Wash Combo" data-price="479">Add to Cart</button>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='best2.png')}}" alt="best Selling">
+      <p>Bodywise hair serum Combo</p>
+      <h4>Be Bodywise Hair Growth Serum Roll On - With 3% Rosemary for New Hair Growth - Pack of 2(2pcs)</h4>
+      <pre>          MRP: ₹1049
+           inclusive of all taxes</pre>
+      <button onclick="window.location.href='cart.html'">Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='best3.png')}}" alt="best Selling">
+      <p>gillate rezor combo</p>
+      <h4>Gillette Venus Razor with Aloe Extract & 2 Refills Combo (34 g)</h4>
+      <pre>            MRP: ₹511
+           inclusive of all taxes</pre>
+      <button onclick="window.location.href='cart.html'">Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='best4.png')}}" alt="best Selling">
+      <p>Sunscreen Combo</p>
+      <h4>Wishcare Detan Combo Sunscreen SPF 50 Broad Spectrum & 10% AHA + 1% BHA Body Lotion</h4>
+      <pre>             MRP: ₹758
+           inclusive of all taxes</pre>
+      <button onclick="window.location.href='cart.html'">Add to Cart</button>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='best5.png')}}" alt="best Selling">
+      <p>NIVEA roll-on combo</p>
+      <h4>NIVEA Bestselling - Smooth Underarms Deo Roll On Combo With Pearl Extracts & 0% Alcohol</h4>
+      <pre>          MRP: ₹374
+           inclusive of all taxes</pre>
+      <button onclick="window.location.href='cart.html'">Add to Cart</button>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='best6.png')}}" alt="best Selling">
+      <p>mcaffeine lotion Combo</p>
+      <h4>MCaffeine Sweet escape & Summer breeze Perfume Body Lotion Combo</h4>
+      <pre>           MRP: ₹789
+          inclusive of all taxes</pre>
+      <button onclick="window.location.href='cart.html'">Add to Cart</button>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

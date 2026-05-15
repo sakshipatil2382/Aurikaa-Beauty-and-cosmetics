@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Nail Polish Store - Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+  h1, p {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 products per row */
+    gap: 20px;
+    margin: 30px auto;
+    max-width: 1200px;
+    padding: 0 15px;
+  }
+
+  .product {
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    background-color: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .product:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  .product img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border-radius: 8px;
+  }
+
+  .product h4 {
+    font-size: 16px;
+    margin: 10px 0;
+  }
+
+  .product pre {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+  }
+
+  .product button {
+    padding: 6px 12px;        /* smaller padding */
+    font-size: 13px;          /* smaller font */
+    width: 120px;             /* fixed smaller width */
+    background-color: #ff4081;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 0 auto;           /* center align */
+    transition: background-color 0.2s, transform 0.2s;
+  }
+
+  .product button:hover {
+    background-color: #e60073;
+    transform: scale(1.05);
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 992px) {
+    .products {
+      grid-template-columns: repeat(2, 1fr); /* 2 per row on tablet */
+    }
+  }
+
+  @media (max-width: 600px) {
+    .products {
+      grid-template-columns: 1fr; /* 1 per row on mobile */
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>The Nail Polish Store</h1>
+<p>Find your perfect product from our latest collection</p>
+
+<div class="products">
+  <!-- Product 1 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='nyknail.png')}}" alt="Nykaa Nailpaints">
+    <p>Nykaa Nail Polish</p>
+    <h4>Nykaa Insta Dry Fast Drying Nail Enamel Polish Rose Room 345 - Dusty Pink(9ml)</h4>
+    <pre>MRP: ₹229
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='sugarnail.png')}}" alt="Sugar Nailpaints">
+    <p>Sugar Nailpaints</p>
+    <h4>SUGAR Tip Tac Toe Nail Lacquer Classic - 32 Berry Burst(9ml)</h4>
+    <pre>MRP: ₹199
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='nail1.png')}}" alt="Nail Polish">
+    <p>Nail Polish</p>
+    <h4>Nykaa Salon Shine Gel Nail Lacquer - Stockholm Alleys 216(15ml)</h4>
+    <pre>MRP: ₹218
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='nail2.png')}}" alt="Nail Polish">
+    <p>Nail Polish</p>
+    <h4>MARS Cosmic Hues Nail Paint - 34-LYRA(10ml)</h4>
+    <pre>MRP: ₹99
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='nail3.png')}}" alt="Nail Polish">
+    <p>Nail Polish</p>
+    <h4>Nykaa Insta Dry Fast Drying Nail Enamel Polish Mint Memory 356 - Mint(9ml)</h4>
+    <pre>MRP: ₹149
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='nail4.png')}}" alt="Nail Polish">
+    <p>Nail Polish</p>
+    <h4>Nykaa Nail Care - Shine On Top Coat(12ml)</h4>
+    <pre>MRP: ₹174
+inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+</div>
+{% endblock %}

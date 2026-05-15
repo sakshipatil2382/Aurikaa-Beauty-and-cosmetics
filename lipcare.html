@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Lipcare Products • Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+.center-text {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 products per row */
+  gap: 30px;
+  padding: 20px;
+}
+
+.product {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-align: center;
+}
+
+.product:hover { transform: translateY(-5px); }
+
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.product h4 { margin: 10px 0; font-size: 18px; }
+.product p { color: #666; margin-bottom: 10px; }
+.product pre { color: #444; font-size: 14px; text-align: left; }
+
+.product button {
+  background: #ff6ec7;
+  color: #fff;
+  border: none;
+  padding: 8px 16px; /* smaller button */
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.product button:hover { background: #e60073; }
+
+/* Responsive */
+@media (max-width: 992px) {
+  .products { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .products { grid-template-columns: 1fr; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="center-text">The Lipcare Store</div>
+
+<div class="products">
+  <!-- Product 1 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='lip1.png') }}" alt="Uriage Lipcare">
+    <p>Uriage Lipcare</p>
+    <h4>Uriage Bariederm-Cica Protecting Lip Balm (15ml)</h4>
+    <pre>                MRP: ₹789
+                  inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='lip2.png') }}" alt="e.l.f. Lip Balm">
+    <p>e.l.f. Lip Balm</p>
+    <h4>e.l.f. Glow Reviver Melting Lip Balm - Strawberry Shortcake(15g)</h4>
+    <pre>              MRP: ₹1050
+               inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='lip3.png') }}" alt="Mamaearth Lip Balm">
+    <p>Mamaearth Lip Balm</p>
+    <h4>Mamaearth Beetroot Tinted Lip Balm with Beeswax (2g)</h4>
+    <pre>              MRP: ₹275
+             inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='lip4.png') }}" alt="LANEIGE Lip Balm">
+    <p>LANEIGE</p>
+    <h4>LANEIGE Lip Glowy Balm Berry Fruits Rouges (10g)</h4>
+    <pre>            MRP: ₹750
+             inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 5 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='lip5.png') }}" alt="LANEIGE Lip Serum">
+    <p>LANEIGE Serum</p>
+    <h4>LANEIGE Glaze Craze Tinted Lip Serum - Peach Glaze (12g)</h4>
+    <pre>              MRP: ₹1150
+                inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+
+  <!-- Product 6 -->
+  <div class="product">
+    <img src="{{ url_for('static', filename='lip6.png') }}" alt="Vaseline Lip Tins">
+    <p>Vaseline</p>
+    <h4>Vaseline Lip Tins - Rosy Lips (17g)</h4>
+    <pre          >MRP: ₹266
+           inclusive of all taxes</pre>
+    <button onclick="window.location.href='/cart'">Add to Cart</button>
+  </div>
+</div>
+{% endblock %}

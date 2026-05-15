@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Shop by Category • Aurikaa{% endblock %}
+
+{% block content %}
+<div style="margin-top:90px; padding-bottom: 50px;"> 
+  <h1 style="text-align:center; font-size:36px; color:#ff4081; text-shadow:2px 2px 5px rgba(0,0,0,0.3); margin-bottom:25px;">Shop by Category</h1>
+
+  <a href="{{ url_for('makeup') }}"
+     class="category makeup"
+     style="display:block; max-width:600px; margin:12px auto; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1); overflow:hidden; text-decoration:none; color:white; transition: 0.3s;">
+      <img src="{{ url_for('static', filename='makeup.png')}}" alt="Makeup" style="width:100%; height:120px; object-fit:cover;">
+      <span style="display:block; padding:12px; font-size:20px; font-weight:bold; background:linear-gradient(135deg, #ff6f61, #ff4081);">Makeup</span>
+  </a>
+
+  <a href="{{ url_for('skincare') }}"
+     class="category skin"
+     style="display:block; max-width:600px; margin:12px auto; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1); overflow:hidden; text-decoration:none; color:white; transition: 0.3s;">
+      <img src="{{ url_for('static', filename='skin.png')}}" alt="Skin" style="width:100%; height:120px; object-fit:cover;">
+      <span style="display:block; padding:12px; font-size:20px; font-weight:bold; background:linear-gradient(135deg, #26c6da, #00acc1);">Skincare</span>
+  </a>
+
+  <a href="{{ url_for('bathandbody') }}"
+     class="category bath"
+     style="display:block; max-width:600px; margin:12px auto; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1); overflow:hidden; text-decoration:none; color:white; transition: 0.3s;">
+      <img src="{{ url_for('static', filename='bathandbody.PNG')}}" alt="Bath & Body" style="width:100%; height:120px; object-fit:cover;">
+      <span style="display:block; padding:12px; font-size:20px; font-weight:bold; background:linear-gradient(135deg, #42a5f5, #1e88e5);">Bath & Body</span>
+  </a>
+
+  <a href="{{ url_for('fragrances') }}"
+     class="category fragrances"
+     style="display:block; max-width:600px; margin:12px auto; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1); overflow:hidden; text-decoration:none; color:white; transition: 0.3s;">
+      <img src="{{ url_for('static', filename='fregrances.jpg')}}" alt="Fragrances" style="width:100%; height:120px; object-fit:cover;">
+      <span style="display:block; padding:12px; font-size:20px; font-weight:bold; background:linear-gradient(135deg, #ab47bc, #8e24aa);">Fragrances</span>
+  </a>
+
+  <a href="{{ url_for('appliences') }}"
+     class="category appliances"
+     style="display:block; max-width:600px; margin:12px auto; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,0.1); overflow:hidden; text-decoration:none; color:white; transition: 0.3s;">
+      <img src="{{ url_for('static', filename='appliences.png')}}" alt="Appliances" style="width:100%; height:120px; object-fit:cover;">
+      <span style="display:block; padding:12px; font-size:20px; font-weight:bold; background:linear-gradient(135deg, #ffa726, #fb8c00);">Appliances</span>
+  </a>
+</div>
+{% endblock %}

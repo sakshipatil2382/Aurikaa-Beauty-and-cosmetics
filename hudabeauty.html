@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}Huda Beauty Products - Aurikaa{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Center Sentence */
+  .center-text {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 40px 0 30px 0;
+    color: #333;
+  }
+
+  /* Products Grid */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 1 line madhe 4 products */
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto; /* center the grid */
+    padding: 0 20px;
+  }
+
+  .product {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .product img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  .product h4 {
+    font-size: 16px;
+    margin: 10px 0;
+    height: 40px; /* same height for all */
+    overflow: hidden;
+  }
+
+  .product pre {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+  }
+
+  .product button {
+    background-color: #ff6ec7;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .product button:hover {
+    background-color: #ff3eb0;
+  }
+
+  /* Responsive for tablets & mobile */
+  @media screen and (max-width: 992px) {
+    .products {
+      grid-template-columns: repeat(2, 1fr); /* 2 per row on smaller screens */
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    .products {
+      grid-template-columns: 1fr; /* 1 per row on mobile */
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Center Sentence -->
+<div class="center-text">Buy Huda Beauty Products Online</div>
+
+<!-- Products Section -->
+<div class="products">
+   <!-- Product 1 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='hudafoun.png')}}" alt="Hudabeauty foundation">
+      <p>Huda beauty foundation</p>
+      <h4>Huda Beauty Easy Blur Natural Airbrush Foundation - Chai 210B(30ml)</h4>
+      <pre>MRP:₹3380
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+   <!-- Product 2 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='hudablush.png')}}" alt="Huda Beauty Liquid Blush">
+      <p>Huda Beauty Liquid Blush</p>
+      <h4>Huda Beauty Blush Filter Liquid Blush - Bubblegum(4.5ml)</h4>
+      <pre>MRP:₹2250
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+   <!-- Product 3 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='hudaloose.png')}}" alt="Huda Beauty Loose Powder">
+      <p>Huda Beauty Loose Powder</p>
+      <h4>Huda Beauty Easy Bake Loose Powder - Kunafa(20g)</h4>
+      <pre>MRP:₹3250
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+   <!-- Product 4 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='hudaeyeshadow.png')}}" alt="Huda Beauty Eyeshadow">
+      <p>Huda Beauty Eyeshadow</p>
+      <h4>Huda Beauty Eyeshadow Palette - Pretty Grunge (16.8 g)</h4>
+      <pre>MRP:₹5900
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+   <!-- Product 5 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='hudamascara.png')}}" alt="Huda Beauty Mascara">
+      <p>Huda Beauty Mascara</p>
+      <h4>Huda Beauty 1 Coat WOW! Extra Volumizing and Lifting Mascara(10ml)</h4>
+      <pre>MRP:₹2500
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+   <!-- Product 6 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='hudalipglo.png')}}" alt="Huda Beauty Lip Gloss">
+      <p>Huda Beauty Lip Gloss</p>
+      <h4>Huda Beauty Glossiest Gloss Trio(1.9ml)</h4>
+      <pre>MRP:₹2900
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+   <!-- Product 7 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='hudaconceler.png')}}" alt="Hudabeauty concealer">
+      <p>Hudabeauty concealer</p>
+      <h4>Huda Beauty Bright Light Sheer Concealer - 00 Porcelain(10.5ml)</h4>
+      <pre>MRP:₹2500
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+   <!-- Product 8 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='hudacon.png')}}" alt="Huda beauty contour">
+      <p>Huda beauty lip contour</p>
+      <h4>Huda Beauty Lip Contour 2.0 - Warm Brown(0.5 g)</h4>
+      <pre>MRP:₹1650
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+   <!-- Product 9 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='hudalash.png')}}" alt="Huda beauty Eazy Lash">
+      <p> Huda beauty Eazy Lash</p>
+      <h4>Huda Beauty Eazy Lash - Hoodie(1Pcs)</h4>
+      <pre>MRP:₹1800
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+   <!-- Product 10 -->
+    <div class="product">
+      <img src="{{ url_for('static', filename='hudapress.png')}}" alt="Hudabeauty press powder">
+      <p>Hudabeauty press powder</p>
+      <h4>Huda Beauty Easy Bake And Snatch Pressed Powder - Cherry Blossom Cake(8.5 g)</h4>
+      <pre>MRP:₹3450
+inclusive of all taxes</pre>
+      <button onclick="window.location.href='/cart'">Add to Cart</button>
+    </div>
+</div>
+{% endblock %}

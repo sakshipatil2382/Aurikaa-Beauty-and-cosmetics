@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Appliances - Aurikaa{% endblock %}
+
+{% block content %}
+<style>
+  .main-content {
+    padding: 50px 20px;
+  }
+
+  .main-content h1 {
+    font-weight: bold;
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #333;
+    text-align: left;
+  }
+
+  .main-content p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 40px;
+    text-align: left;
+  }
+
+  /* Circle Categories */
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 30px;
+  }
+
+  .category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 120px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .category img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ff6ec7;
+    transition: transform 0.3s;
+  }
+
+  .category img:hover {
+    transform: scale(1.1);
+  }
+
+  .category span {
+    font-weight: bold;
+    color: #333;
+  }
+
+  /* Responsive for smaller screens */
+  @media (max-width: 600px) {
+    .categories {
+      justify-content: center;
+    }
+  }
+</style>
+
+<div class="main-content">
+  <h1>The Appliances Store</h1>
+  <p>Level up Your Beauty Game</p>
+
+  <!-- Categories -->
+  <div class="categories">
+    <a href="/multistyle" class="category">
+      <img src="{{ url_for('static', filename='multi.png')}}" alt="Multi Styler">
+      <span>Multi Styler</span>
+    </a>
+    <a href="/hairdry" class="category">
+      <img src="{{ url_for('static', filename='hairddry.png')}}" alt="Hair Dryers">
+      <span>Hair Dryers</span>
+    </a>
+    <a href="/strainer" class="category">
+      <img src="{{ url_for('static', filename='straitner.png')}}" alt="Straighteners">
+      <span>Straighteners</span>
+    </a>
+    <a href="/blow" class="category">
+      <img src="{{ url_for('static', filename='blow.png')}}" alt="Blow Brushes">
+      <span>Blow Brushes</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

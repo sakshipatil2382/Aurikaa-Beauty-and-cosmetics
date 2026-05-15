@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container" style="margin-top: 120px; padding-bottom: 50px; font-family: 'Poppins', sans-serif;">
+    
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h1 style="color: #ff4081; font-weight: 700; margin-bottom: 10px;">{{ title }}</h1>
+        <p style="color: #888;">Choose anyone category!!</p>
+    </div>
+
+    <div class="category-nav" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 50px;">
+        {% for cat in category_info %}
+        <div onclick="showCategory('{{ cat.id | lower }}')" class="nav-item" style="cursor: pointer; text-align: center; width: 100px;">
+            <div class="icon-circle" id="btn-{{ cat.id | lower }}" style="width: 70px; height: 70px; background: #fff5f8; border: 2px solid #ff4081; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; transition: 0.3s; font-size: 30px; box-shadow: 0 4px 10px rgba(255, 64, 129, 0.1);">
+                {{ cat.emoji }}
+            </div>
+            <span style="font-size: 13px; color: #333; font-weight: 600;">{{ cat.name }}</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 50px;">
+
+    <div id="product-display-container">
+        {% for cat in category_info %}
+            <div id="section-{{ cat.id | lower }}" class="category-content" style="display: none;">
+                <h2 style="color: #333; text-align: center; margin-bottom: 35px;">{{ cat.name }}</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px;">
+                    {% set count = namespace(value=0) %}
+                    {% for product in products %}
+                        {% if product.subcategory | lower == cat.id | lower %}
+                        {% set count.value = count.value + 1 %}
+                        <div class="product-card" style="background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid #f0f0f0; display: flex; flex-direction: column;">
+                            <div style="padding: 25px; height: 200px; display: flex; align-items: center; justify-content: center;">
+                                <img src="{{ url_for('static', filename=product.image) }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                            </div>
+                            <div style="padding: 20px; background: #fafafa; flex-grow: 1;">
+                                <h3 style="font-size: 16px; height: 45px; overflow: hidden;">{{ product.name }}</h3>
+                                <p style="font-size: 12px; color: #666; height: 50px; overflow: hidden;">{{ product.description }}</p>
+                                
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                                    <div style="display: flex; flex-direction: column;">
+                                        <span style="font-size: 18px; font-weight: 700; color: #ff4081;">₹{{ product.price }}</span>
+                                        
+                                        {% if product.quantity and product.quantity > 0 %}
+                                            <small style="color: #28a745; font-weight: 600;">Stock: {{ product.quantity }} left</small>
+                                        {% else %}
+                                            <small style="color: #dc3545; font-weight: 600;">Out of Stock</small>
+                                        {% endif %}
+                                    </div>
+
+                                    {% if product.quantity and product.quantity > 0 %}
+                                        <a href="{{ url_for('add_to_cart', product_id=product.id) }}" style="background: #ff4081; color: white; text-decoration: none; padding: 5px 15px; border-radius: 20px; font-size: 14px;">Add</a>
+                                    {% else %}
+                                        <button disabled style="background: #ccc; color: white; border: none; padding: 5px 15px; border-radius: 20px; font-size: 14px; cursor: not-allowed;">Add</button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if count.value == 0 %}
+                        <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #999;">
+                            या कॅटेगरीमध्ये सध्या प्रॉडक्ट्स उपलब्ध नाहीत. ({{ cat.id }})
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+function showCategory(categoryId) {
+    const sections = document.querySelectorAll('.category-content');
+    sections.forEach(sec => sec.style.display = 'none');
+
+    const activeSection = document.getElementById('section-' + categoryId.toLowerCase());
+    if (activeSection) {
+        activeSection.style.display = 'block';
+        window.scrollTo({ top: activeSection.offsetTop - 140, behavior: 'smooth' });
+    }
+
+    const icons = document.querySelectorAll('.icon-circle');
+    icons.forEach(icon => icon.classList.remove('active-cat'));
+    const btn = document.getElementById('btn-' + categoryId.toLowerCase());
+    if(btn) btn.classList.add('active-cat');
+}
+
+// Default page load honyasathi pahili category dakhva (Optional)
+document.addEventListener("DOMContentLoaded", function() {
+    const firstCat = document.querySelector('.icon-circle');
+    if(firstCat) {
+        const id = firstCat.id.replace('btn-', '');
+        showCategory(id);
+    }
+});
+</script>
+
+<style>
+    .active-cat { background: #ff4081 !important; color: white !important; transform: scale(1.1); box-shadow: 0 8px 20px rgba(255, 64, 129, 0.3) !important; }
+    .product-card:hover { transform: translateY(-5px); transition: 0.3s; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+</style>
+{% endblock %}
